@@ -17,3 +17,15 @@ export function whatsappUrl(message: string): string {
 export function isContactPending(): boolean {
   return contact.whatsapp === TODO_CLIENTE;
 }
+
+/** Enlace `tel:` o null si el teléfono aún no está definido. */
+export function telUrl(): string | null {
+  return contact.phone === TODO_CLIENTE ? null : `tel:+${contact.phone}`;
+}
+
+/** Perfil de Instagram o null si aún no está definido. */
+export function instagramUrl(): string | null {
+  return contact.instagram === TODO_CLIENTE
+    ? null
+    : `https://www.instagram.com/${contact.instagram}`;
+}

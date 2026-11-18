@@ -49,7 +49,7 @@ export default function DesignSystemPage() {
   const longest = [...services].sort((a, b) => b.name.length - a.name.length)[0];
 
   return (
-    <main className="bg-canvas py-section-sm">
+    <main id="contenido" tabIndex={-1} className="bg-canvas py-section-sm focus:outline-none">
       <Container className="flex flex-col gap-16">
         <header className="flex flex-col gap-3">
           <Badge tone="brand">Fase 2 · Verificación interna</Badge>

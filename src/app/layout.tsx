@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Figtree, Plus_Jakarta_Sans } from "next/font/google";
-import { brand, seo } from "@/data/vetscan-data";
+import { SiteFooter } from "@/components/sections/footer";
+import { Navbar } from "@/components/sections/navbar";
+import { WhatsAppFloat } from "@/components/ui/whatsapp-float";
+import { brand, seo, uiText } from "@/data/vetscan-data";
 import "./globals.css";
 
 // Display: titulares con carácter (geométrica, cercana a la del logo).
@@ -49,7 +52,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="es-CO"
       className={`${jakarta.variable} ${figtree.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col">{children}</body>
+      <body className="flex min-h-full flex-col">
+        <a href="#contenido" className="skip-link">
+          {uiText.skipToContent}
+        </a>
+        <Navbar />
+        {children}
+        <SiteFooter />
+        <WhatsAppFloat />
+      </body>
     </html>
   );
 }

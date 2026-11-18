@@ -24,14 +24,15 @@ Derivados generados (en `public/brand/` y `src/app/`): `vetscan-logo.png` (1024,
 2. **Nombre de archivo inconsistente:** el logo bueno se llama «Logo Vets Can» pero dice VETSCAN. Confirmar que no hay otra marca («Vets Can») involucrada.
 3. **El logo solo existe en JPEG/PNG raster.** Se pide un SVG o PNG transparente original; el recorte circular generado es provisional y el borde del anillo se ve ligeramente suave a tamaños grandes.
 4. **No hay fotos ni video** del servicio/equipo. El hero de la Fase 3 necesita fotografía real (ecógrafo, mascota en casa, veterinario).
-5. **Contacto, horarios y razón social no entregados.** Ningún CTA debe apuntar a un número inventado.
+5. **Horarios, correo, dirección y razón social no entregados** (WhatsApp/teléfono e Instagram ya se entregaron en la Fase 3).
 6. **Precios y cobertura son de ejemplo.** No publicar hasta confirmar.
 7. **Sin prueba social real** (reseñas, casos, años de experiencia, registro profesional). La barra de confianza solo usa hechos derivados del servicio.
 
 ## Datos que faltan del cliente (`TODO_CLIENTE`)
 - [ ] Razón social, NIT
-- [ ] Número de WhatsApp (formato 57XXXXXXXXXX), teléfono, correo
-- [ ] Instagram / Facebook
+- [x] WhatsApp/teléfono 318 157 7351 e Instagram @vetscan.vet (entregados)
+- [ ] Correo de contacto
+- [ ] Facebook (si aplica)
 - [ ] Dirección (¿hay sede o solo domicilio?) y horarios de atención
 - [ ] Precios reales de los 5 servicios (+ recargos por desplazamiento)
 - [ ] Localidades de Bogotá y municipios de la Sabana realmente cubiertos
@@ -40,8 +41,13 @@ Derivados generados (en `public/brand/` y `src/app/`): `vetscan-logo.png` (1024,
 - [ ] Qué incluye exactamente cada servicio (validación clínica de los textos propuestos)
 - [ ] Qué incluye el servicio de laboratorio (¿laboratorio aliado? ¿tiempos de resultado?)
 - [ ] Tarjeta/registro profesional del médico veterinario (para mostrar como sello de confianza)
-- [ ] Reseñas o testimonios reales (con permiso)
-- [ ] Fotografías y/o video
+- [ ] Reseñas o testimonios reales (con permiso) — hoy hay 3 de ejemplo
+- [ ] Validar respuestas del FAQ: preparación de ecografía (ayuno/vejiga), tiempos de visita, política de cancelación
+- [ ] Medios de pago aceptados en el domicilio (el FAQ hoy no los menciona)
+- [ ] Textos legales: política de tratamiento de datos y términos y condiciones
+- [ ] Agenda: horario real de atención, duración por servicio, tiempo de desplazamiento entre visitas, anticipación mínima y política de cancelación/reprogramación
+- [ ] Elegir el sistema de agenda a conectar (Google Calendar, Cal.com o GoHighLevel) y correo remitente para confirmaciones/.ics
+- [ ] Fotografías y/o video (el hero usa hoy un medallón con el logo; ideal: mascota en casa + ecógrafo)
 
 ## Fuera de alcance en esta etapa
 - Carrito, checkout y pagos (el servicio se agenda por WhatsApp).

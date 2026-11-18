@@ -75,6 +75,9 @@
   /* Zona de contraste (bloques oscuros puntuales dentro del light-mode) */
   --color-contrast: var(--color-navy-900);
   --color-contrast-soft: var(--color-navy-800);
+  --color-contrast-ink: var(--color-navy-50); /* texto principal sobre contraste */
+  --color-contrast-muted: var(--color-navy-200); /* texto secundario sobre contraste */
+  --color-contrast-line: rgb(255 255 255 / 0.14); /* divisores sobre contraste */
 
   /* ───────── Tipografía ───────── */
   /* Variables inyectadas por next/font en app/layout.tsx */

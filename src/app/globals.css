@@ -43,6 +43,11 @@
     border-radius: var(--radius-control);
   }
 
+  /* Foco visible también sobre zonas de contraste (violeta sobre navy = 2.1:1, no cumple 3:1) */
+  .bg-contrast :focus-visible {
+    outline-color: var(--color-contrast-ink);
+  }
+
   ::selection {
     background: var(--color-violet-200);
     color: var(--color-ink);
@@ -88,6 +93,64 @@
     transform: translateY(-2px);
     box-shadow: var(--shadow-bento-hover);
     border-color: var(--color-line-strong);
+  }
+}
+
+/* Celda bento sobre fondo blanco: superficie perla para que destaque */
+@utility bento-soft {
+  background: var(--color-pearl);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-bento);
+  transition:
+    transform var(--duration-base) var(--ease-vet),
+    box-shadow var(--duration-base) var(--ease-vet),
+    border-color var(--duration-base) var(--ease-vet),
+    background-color var(--duration-base) var(--ease-vet);
+
+  &:hover {
+    transform: translateY(-2px);
+    background: var(--color-canvas);
+    box-shadow: var(--shadow-bento-hover);
+    border-color: var(--color-line-strong);
+  }
+}
+
+/* Pieza firma del hero: línea de pulso (ECG) que se dibuja en bucle.
+   El SVG usa pathLength="1"; con prefers-reduced-motion queda dibujada y quieta. */
+@keyframes pulse-draw {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  55%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@utility pulse-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: pulse-draw 3.2s var(--ease-vet) infinite;
+}
+
+/* Enlace de salto (primer elemento enfocable de la página) */
+@utility skip-link {
+  position: absolute;
+  left: var(--spacing-gutter);
+  top: 0.75rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-control);
+  background: var(--color-canvas);
+  color: var(--color-brand);
+  font-family: var(--font-display);
+  font-weight: 700;
+  box-shadow: var(--shadow-float);
+  transform: translateY(-200%);
+  transition: transform var(--duration-base) var(--ease-vet);
+
+  &:focus-visible {
+    transform: translateY(0);
   }
 }
 

@@ -2,11 +2,11 @@ import Link from "next/link";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-type Variant = "primary" | "secondary" | "ghost" | "whatsapp";
+type Variant = "primary" | "secondary" | "ghost" | "whatsapp" | "inverse";
 type Size = "md" | "lg";
 
 const base =
-  "press inline-flex items-center justify-center gap-2 whitespace-nowrap font-display font-bold " +
+  "press inline-flex items-center justify-center gap-2 text-center font-display font-bold " +
   "rounded-control select-none disabled:pointer-events-none disabled:opacity-50";
 
 const variants: Record<Variant, string> = {
@@ -16,13 +16,15 @@ const variants: Record<Variant, string> = {
   secondary:
     "bg-canvas text-brand border border-line-strong hover:bg-pearl hover:border-brand",
   ghost: "text-brand hover:bg-pearl-deep",
+  // Sobre zonas de contraste (fondo oscuro). No es un segundo CTA primario.
+  inverse: "bg-canvas text-brand hover:bg-pearl",
   // Solo para el canal WhatsApp (botón flotante / enlaces al canal).
   whatsapp: "bg-whatsapp text-ink-inverse hover:bg-whatsapp-hover",
 };
 
 const sizes: Record<Size, string> = {
-  md: "h-11 px-5 text-small",
-  lg: "h-14 px-7 text-body",
+  md: "min-h-11 px-5 py-2 text-small",
+  lg: "min-h-14 px-7 py-3 text-body",
 };
 
 type AnchorProps = Omit<ComponentPropsWithoutRef<"a">, "href" | "className" | "children">;

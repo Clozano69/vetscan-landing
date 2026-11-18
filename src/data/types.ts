@@ -31,7 +31,13 @@ export type IconKey =
   | "clock"
   | "message-circle"
   | "calendar-check"
-  | "shield-check";
+  | "shield-check"
+  | "check"
+  | "paw-print"
+  | "quote"
+  | "phone"
+  | "mail"
+  | "arrow-right";
 
 export interface Brand {
   name: string;
@@ -49,8 +55,11 @@ export interface Brand {
 export interface Contact {
   /** Número en formato internacional sin "+" ni espacios (p. ej. 573001234567). */
   whatsapp: OrTodo<string>;
+  /** Número tal como se muestra al público (p. ej. "318 157 7351"). */
+  phoneDisplay: OrTodo<string>;
   phone: OrTodo<string>;
   email: OrTodo<string>;
+  /** Usuario de Instagram sin "@". */
   instagram: OrTodo<string>;
   facebook: OrTodo<string>;
   /** Servicio a domicilio: puede no existir sede física. */
@@ -144,4 +153,95 @@ export interface Seo {
   title: string;
   description: string;
   keywords: string[];
+}
+
+/* ───────────── Fase 3: secciones de confianza, persuasión y cierre ───────────── */
+
+export interface SectionIntro {
+  /** Id del ancla HTML de la sección. */
+  id: string;
+  eyebrow: string;
+  title: string;
+  description: string;
+}
+
+export interface Benefit {
+  id: string;
+  title: string;
+  description: string;
+  icon: IconKey;
+}
+
+export interface Testimonial {
+  id: string;
+  quote: string;
+  /** Nombre del tutor (formato "Nombre I."). */
+  author: string;
+  petName: string;
+  petType: "perro" | "gato";
+  zone: string;
+  /** Id del servicio recibido (ver `services`). */
+  serviceId: string;
+  /** "example" mientras no sea un testimonio real autorizado. */
+  status: DataStatus;
+}
+
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
+  /** "todo" si la respuesta depende de un dato que el cliente aún no entrega. */
+  status: DataStatus;
+}
+
+export interface NavLink {
+  label: string;
+  href: string;
+}
+
+export interface BookingSection extends SectionIntro {
+  /** Alternativa para quien prefiere escribir en vez de usar el asistente. */
+  fallbackPrompt: string;
+  fallbackCtaLabel: string;
+  fallbackWhatsappMessage: string;
+}
+
+export interface FooterContent {
+  description: string;
+  quickLinks: NavLink[];
+  legalLinks: NavLink[];
+  servicesTitle: string;
+  coverageTitle: string;
+  contactTitle: string;
+  quickLinksTitle: string;
+  legalNotice: string;
+}
+
+export interface LegalPage {
+  slug: string;
+  title: string;
+  description: string;
+}
+
+/* ───────────── Fase 3A: navbar, hero final, servicios y cobertura ───────────── */
+
+export interface ServicesSection extends SectionIntro {
+  ctaLabel: string;
+  exampleNotice: string;
+}
+
+export interface CoverageSection extends SectionIntro {
+  ctaPrompt: string;
+  ctaLabel: string;
+  ctaWhatsappMessage: string;
+  exampleNotice: string;
+}
+
+export interface UiText {
+  skipToContent: string;
+  openMenu: string;
+  closeMenu: string;
+  menuLabel: string;
+  priceStatus: Record<DataStatus, string>;
+  quickWhatsappLabel: string;
 }

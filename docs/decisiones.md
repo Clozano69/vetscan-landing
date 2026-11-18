@@ -50,3 +50,50 @@ Registro de decisiones tomadas. Formato: decisión · motivo · cómo revertir.
 - Repo GitHub **privado** `vetscan-landing`, rama `main`. Despliegue en Vercel (cuenta personal) con integración Git: cada push a `main` genera un despliegue.
 - **No se asigna el dominio vetscan.com.co** hasta que el cliente lo indique.
 - `robots: noindex` global en `src/app/layout.tsx` (marcado TEMPORAL) para que la URL `*.vercel.app` no se indexe. **Quitarlo al publicar.**
+
+## D12 · Fase 3 (parte B): confianza, persuasión y cierre
+- Orden AIDA en `src/app/page.tsx`: Hero (Atención) → ¿Por qué Vetscan? (Interés) → Testimonios (Deseo) → Agendamiento (Acción) → FAQ (objeciones) → Footer (en `layout.tsx`).
+- **Espacio del widget:** `BookingPlaceholder` (`#agendar`, `data-slot="booking-widget"`). Hasta la Fase 4 ofrece WhatsApp como agenda alternativa. Es un bloque visible de trabajo: retirar el texto «Aquí irá el widget» al construirlo.
+- **Testimonios:** 3 reseñas **ficticias** marcadas `status: "example"` con comentarios `TODO_CLIENTE` en los datos y badge «Ejemplo» + nota visibles en la página. Sin calificaciones de estrellas (serían cifras inventadas). Al cargar reales, cambiar `status` a `"confirmed"`: el badge y la nota desaparecen solos.
+- **FAQ:** acordeón accesible (`aria-expanded`, `aria-controls`, `region`, `inert` en paneles cerrados, ↑ ↓ Inicio Fin, una abierta a la vez) + JSON-LD `FAQPage` generado desde los datos. Las respuestas son propuesta; la de **medios de pago** no inventa medios (`status: "todo"`).
+- **Footer y botón flotante** viven en `layout.tsx` (aparecen en todas las rutas). Botón flotante: solo ícono, 48 px, verde WhatsApp, sin texto, para no competir con el CTA violeta.
+- **Contacto real cargado:** WhatsApp/teléfono 318 157 7351 e Instagram @vetscan.vet. Correo, dirección y horario siguen `TODO_CLIENTE`.
+- **Legales:** `/politica-de-privacidad` y `/terminos-y-condiciones` son páginas provisionales `noindex` que dicen «documento en preparación». No se redactó texto legal (lo debe validar el cliente; Ley 1581 de 2012).
+- **Íconos:** `lucide-react`. Como v1 ya no trae íconos de marca, WhatsApp e Instagram son SVG propios en `components/ui/icon.tsx`.
+- **Hero y navegación:** el hero sigue siendo el provisional. El CTA secundario apunta a `#como-funciona` (antes `#servicios`, que no existe). Pendiente de la parte A de la Fase 3: navbar, hero final, servicios (bento), cobertura.
+- **Footer sin año** en el copyright: con Cache Components, `new Date()` en un componente de servidor rompe el prerender estático.
+
+## D13 · Auditoría de calidad previa a la Fase 4
+Alcance: Hero, Diferencial, Testimonios, Agendamiento (placeholder), FAQ, Footer y botón flotante. **Navbar y Servicios aún no existen (parte 3A)**, por lo que no se auditaron.
+- **Corregido:** anillo de foco violeta sobre fondos oscuros daba 2.1:1 (mín. 3:1) → `.bg-contrast :focus-visible` usa `contrast-ink` (14.4:1).
+- **Corregido:** cuadrículas de proceso y testimonios saltaban de 1 a 3 columnas en 768 px → ahora 1 / 2 / 3, con la 3.ª tarjeta a ancho completo en tablet (`md:max-lg:last:col-span-2`).
+- **Corregido:** logo del hero (1024 px) se descargaba sin `sizes` → ahora `sizes` en hero y footer; se entrega a 160/96 px reales.
+- **Corregido:** enlaces del footer subieron a ~37 px de alto (antes ~29 px); hero con `aria-labelledby`.
+- **Medido y correcto:** 0 hex sueltos; contraste ≥ 4.5:1 en 19 pares texto/fondo; CLS = 0; sin desborde horizontal a 360/768/1280; CTA del hero a 324×56 px en 360; `alt` en todas las imágenes; íconos decorativos con `aria-hidden`; botón flotante con `aria-label`; jerarquía de títulos h1→h2→h3→h4 sin saltos; sin anclas rotas; enlaces externos con `rel="noopener"`.
+- **Contenedor:** `max-w-page` = 76 rem (1216 px) + gutter, centrado. Se mantiene en lugar de `max-w-7xl` (80 rem) por legibilidad de líneas; es un token, se cambia en `theme.css`.
+- **Pendiente para la parte 3A:** menú hamburguesa (foco atrapado, Esc, `aria-expanded`), enlace «Saltar al contenido» (WCAG 2.4.1) y `<header>`. Aún no hay Lighthouse ni prueba con lector de pantalla real.
+
+## D14 · Fase 3 (parte A): navbar, hero final, servicios y cobertura
+- **Orden AIDA final** (`src/app/page.tsx`): Hero → Servicios → ¿Por qué Vetscan? → Cobertura → Testimonios → Agendamiento (placeholder) → FAQ → Footer. Fondos alternados canvas/perla.
+- **Navbar** (`sections/navbar.tsx` + `mobile-menu.tsx`): sticky con vidrio. Escritorio desde `lg` (1024 px); debajo, menú tipo *disclosure* con `aria-expanded`/`aria-controls`, etiqueta que alterna Abrir/Cerrar, Esc (devuelve el foco), clic fuera y salida con Tab para cerrar, panel `inert` cuando está cerrado. Enlaces `/#id` para funcionar también desde las páginas legales.
+- **Un solo CTA primario por vista:** el CTA de la navbar es *secundario* (outline); el violeta queda para hero y secciones. Si se prefiere un CTA violeta persistente en la navbar, es un cambio de variante en `navbar.tsx` (y habría que quitar el del hero para respetar la regla).
+- **Saltar al contenido** como primer enfocable (`skip-link`); cada `<main>` lleva `id="contenido"`.
+- **Hero:** pieza visual firma = medallón con el logo + línea de pulso (ECG) animada (`ui/pulse-line.tsx`, respeta `prefers-reduced-motion`). **Cuando haya fotografía real, reemplazar el medallón** (mascota en casa / ecógrafo). Incluye la barra de confianza (de `trustItems`) bajo los CTA.
+- **Servicios en bento:** el servicio `featured` es la celda grande oscura (2×2 en escritorio, ancho completo en tablet); el resto, celdas perla. Precio con `describePrice()`; los de ejemplo muestran «Precio de ejemplo» y la sección una nota. CTA por servicio → WhatsApp con mensaje prellenado del servicio.
+- **Cobertura:** dos celdas (Bogotá / Sabana) con zonas como chips, CTA «Consultar mi zona» y nota de ejemplo mientras `status !== "confirmed"`.
+- **Botón:** se quitó `whitespace-nowrap` y la altura fija (ahora `min-h`) para que las etiquetas largas envuelvan en móvil. **Regla:** para ocultar/mostrar un `Button` por breakpoint, envolverlo en un contenedor (`hidden sm:block`); un `hidden` directo pierde contra el `inline-flex` del botón.
+- **Cuadrículas** con `grid-cols-1` explícito en móvil: evita que una columna implícita `auto` se ensanche por contenido sin saltos.
+- Verificado a 360/768/1280 (y 1024 para la barra): sin desborde en `/`, `/politica-de-privacidad` y `/sistema-de-diseno`; 1→2→3 columnas; menú móvil operativo.
+
+## D15 · Fase 4: motor de agendamiento (BookingWidget)
+- **Archivos:** `src/components/BookingWidget.tsx` (orquestador) + `src/components/booking/*` (stepper, 4 pasos, campos, resumen) · `src/data/booking-config.ts` (parámetros y TODOS los textos) · `src/services/calendarService.ts` (capa de servicio) · `src/lib/{dates,coverage,booking-validation,calendar-links,analytics}.ts`. Integrado en `sections/booking.tsx` (`#agendar`, antes del FAQ).
+- **Capa desacoplada:** el widget solo usa la interfaz `CalendarService` (`getAvailability`, `createBooking`, `rescheduleBooking`). Hoy la implementa `SimulatedCalendarService`. **Para conectar el sistema real:** crear una clase que implemente la interfaz (Google Calendar API, Cal.com o GoHighLevel) y cambiar la exportación `calendarService` al final del archivo; las pantallas no cambian. La llamada real debe hacerse desde una Route Handler/Server Action (nunca con credenciales en el cliente).
+- **Modo demostración:** `bookingConfig.simulated = true` ⇒ la cita NO se envía a ningún sistema ni al equipo. La confirmación lo advierte con un aviso visible y ofrece «Enviar resumen por WhatsApp» (la vía real hoy). **Poner `simulated: false` solo cuando exista backend**; con eso desaparece el aviso y el botón de WhatsApp.
+- **Disponibilidad simulada:** horario de ejemplo 8:00–17:00, domingos cerrados, pasos de 30 min, **buffer de 40 min** antes y después de cada cita, anticipación mínima de 12 h, 14 días hacia adelante y «citas ocupadas» inventadas pero estables por fecha. Duraciones por servicio en `serviceDurations` (de ejemplo). Todo es `TODO_CLIENTE`.
+- **Cobertura:** el texto de zona se compara sin tildes ni mayúsculas con `coverage.zones`. Una zona no reconocida **no bloquea**: se registra con `zoneConfirmed: false` para que el equipo la verifique, y se ofrece consultarla por WhatsApp.
+- **Datos personales:** se agregó una casilla obligatoria de autorización de tratamiento de datos (Ley 1581 de 2012) enlazada a la política. Nada se guarda en el navegador (sin localStorage) y la analítica nunca recibe nombre, teléfono, correo ni dirección.
+- **Fechas y Cache Components:** `new Date()` solo se usa dentro del servicio (efectos/manejadores), nunca en el render; las fechas viajan como `"YYYY-MM-DD"` / `"HH:mm"` en hora de Colombia (UTC−5 sin horario de verano).
+- **Accesibilidad:** servicios como radios nativos (flechas), `aria-pressed` en días y horas, `aria-invalid`/`aria-describedby` en campos, foco al primer campo con error, foco al título al cambiar de paso, `role="alert"`/`status` en errores y carga, `aria-busy` al enviar, inputs de 16 px y alto táctil ≥ 48 px.
+- **Calendario:** «Agregar a Google Calendar» usa la plantilla pública de Google (funciona sin API). La invitación `.ics` por correo requiere backend.
+- **Reprogramar:** vuelve al paso 2 conservando los datos; conserva el código de cita.
+- **Pendiente de la conexión real:** correo transaccional con `.ics`, recordatorios, política de cancelación, bloqueo real de franjas, antispam (BotID/captcha) y límite de intentos en el endpoint.

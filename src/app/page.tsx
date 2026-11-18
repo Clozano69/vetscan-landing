@@ -1,43 +1,30 @@
-import Image from "next/image";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Container } from "@/components/ui/container";
-import { brand, valueProposition } from "@/data/vetscan-data";
-import { whatsappUrl } from "@/lib/contact";
+import { Booking } from "@/components/sections/booking";
+import { Coverage } from "@/components/sections/coverage";
+import { Faq } from "@/components/sections/faq";
+import { Hero } from "@/components/sections/hero";
+import { Process } from "@/components/sections/process";
+import { Services } from "@/components/sections/services";
+import { Testimonials } from "@/components/sections/testimonials";
 
 /**
- * Portada provisional (Fase 1–2).
- * La biblioteca de secciones real se construye en la Fase 3.
+ * Orden AIDA
+ *  Atención  → Hero
+ *  Interés   → Servicios (bento) → ¿Por qué Vetscan? (proceso + beneficios) → Cobertura
+ *  Deseo     → Testimonios
+ *  Acción    → Agendamiento (BookingWidget, 4 pasos)
+ *  Objeciones→ FAQ
+ *  Cierre    → Footer (en layout.tsx)
  */
 export default function HomePage() {
   return (
-    <main className="flex flex-1 items-center bg-pearl py-section-sm">
-      <Container className="flex flex-col items-center gap-8 text-center">
-        <Image
-          src={brand.logo.src}
-          alt={brand.logo.alt}
-          width={brand.logo.width}
-          height={brand.logo.height}
-          priority
-          className="size-40 sm:size-48"
-        />
-        <div className="flex max-w-prose-vet flex-col items-center gap-4">
-          <Badge tone="brand">{valueProposition.eyebrow}</Badge>
-          <h1 className="text-h1">{valueProposition.headline}</h1>
-          <p className="text-lead text-ink-muted">{valueProposition.subheadline}</p>
-        </div>
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <Button
-            size="lg"
-            href={whatsappUrl(valueProposition.primaryCta.whatsappMessage)}
-          >
-            {valueProposition.primaryCta.label}
-          </Button>
-          <Button size="lg" variant="secondary" href={valueProposition.secondaryCta.href}>
-            {valueProposition.secondaryCta.label}
-          </Button>
-        </div>
-      </Container>
+    <main id="contenido" tabIndex={-1} className="flex-1 focus:outline-none">
+      <Hero />
+      <Services />
+      <Process />
+      <Coverage />
+      <Testimonials />
+      <Booking />
+      <Faq />
     </main>
   );
 }

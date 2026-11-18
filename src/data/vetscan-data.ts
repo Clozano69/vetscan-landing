@@ -7,19 +7,32 @@
  * Estado de los datos (ver `status` y `TODO_CLIENTE`):
  *  - Precios: VALORES DE EJEMPLO para maquetar. El cliente debe confirmarlos.
  *  - Cobertura: zonas de EJEMPLO. El cliente debe confirmar municipios y recargos.
- *  - Contacto: pendiente de entregar (TODO_CLIENTE).
+ *  - Contacto: WhatsApp/teléfono e Instagram reales; correo, dirección y horario siguen TODO_CLIENTE.
+ *  - Testimonios: FICTICIOS (status "example"). Reemplazar con reales.
+ *  - FAQ: respuestas propuestas; validar con el cliente (preparación, tiempos, pagos, cancelación).
  *  - Textos de servicios: PROPUESTA de redacción sujeta a validación clínica.
  */
 
 import {
   TODO_CLIENTE,
+  type Benefit,
+  type BookingSection,
   type Brand,
   type Contact,
   type Coverage,
+  type CoverageSection,
+  type FaqItem,
+  type FooterContent,
+  type NavLink,
+  type LegalPage,
   type ProcessStep,
+  type SectionIntro,
   type Seo,
   type Service,
+  type ServicesSection,
+  type Testimonial,
   type TrustItem,
+  type UiText,
   type ValueProposition,
 } from "./types";
 
@@ -47,10 +60,11 @@ export const brand: Brand = {
 /* ───────────────────────── Contacto ───────────────────────── */
 
 export const contact: Contact = {
-  whatsapp: TODO_CLIENTE, // formato 57XXXXXXXXXX
-  phone: TODO_CLIENTE,
+  whatsapp: "573181577351", // formato 57XXXXXXXXXX (entregado por el cliente)
+  phoneDisplay: "318 157 7351",
+  phone: "573181577351",
   email: TODO_CLIENTE,
-  instagram: TODO_CLIENTE,
+  instagram: "vetscan.vet", // @vetscan.vet (entregado por el cliente)
   facebook: TODO_CLIENTE,
   address: TODO_CLIENTE, // servicio a domicilio: confirmar si hay sede
   hours: TODO_CLIENTE,
@@ -284,28 +298,237 @@ export const coverage: Coverage = {
   note: "Zonas de ejemplo — el cliente debe confirmar cobertura real y recargos por desplazamiento.",
 };
 
-/* ───────────────────────── Cómo funciona ───────────────────────── */
+/* ───────────────────────── ¿Por qué Vetscan? / Cómo funciona ───────────────────────── */
+
+export const processSection: SectionIntro = {
+  id: "como-funciona",
+  eyebrow: "¿Por qué Vetscan?",
+  title: "El veterinario llega a tu casa, con todo lo necesario",
+  description:
+    "Sin traslados, sin salas de espera y sin estrés. Así es una visita de Vetscan, de principio a fin.",
+};
 
 export const processSteps: ProcessStep[] = [
   {
-    id: "escribenos",
-    title: "Escríbenos por WhatsApp",
-    description: "Cuéntanos qué necesita tu mascota y en qué zona estás.",
-    icon: "message-circle",
-  },
-  {
-    id: "agendamos",
-    title: "Agendamos tu visita",
-    description: "Confirmamos servicio, fecha y franja horaria contigo.",
+    id: "agendas",
+    title: "Agendas en línea",
+    description:
+      "Eliges el servicio, la fecha y la franja horaria que mejor te quede, y recibes la confirmación por correo.",
     icon: "calendar-check",
   },
   {
-    id: "atendemos",
-    title: "Atendemos en tu casa",
-    description: "Llegamos con el equipo y atendemos a tu mascota en su entorno.",
-    icon: "home",
+    id: "llegamos",
+    title: "Llegamos con equipo portátil calibrado",
+    description:
+      "Vamos hasta tu hogar con el ecógrafo y el instrumental necesarios para atender a tu mascota en su entorno.",
+    icon: "scan",
+  },
+  {
+    id: "resultados",
+    title: "Diagnóstico y resultados el mismo día",
+    description:
+      "Evaluamos a tu mascota sin estrés y te entregamos el informe de los estudios realizados en la visita el mismo día.",
+    icon: "heart-pulse",
   },
 ];
+
+export const clinicalBenefitsTitle = "Beneficios clínicos de atender en casa";
+
+export const clinicalBenefits: Benefit[] = [
+  {
+    id: "sin-jaulas",
+    title: "Cero jaulas de transporte",
+    description:
+      "Tu mascota no tiene que viajar encerrada ni soportar el trancón y el ruido del trayecto.",
+    icon: "paw-print",
+  },
+  {
+    id: "sin-contagio",
+    title: "Sin salas de espera compartidas",
+    description:
+      "Sin contacto con otros animales enfermos: menos riesgo de contagio, especialmente en cachorros y mascotas delicadas.",
+    icon: "shield-check",
+  },
+  {
+    id: "mascota-tranquila",
+    title: "Una mascota más tranquila",
+    description:
+      "En su territorio conocido, el examen y la ecografía se hacen con menos tensión para ella y para ti.",
+    icon: "heart-pulse",
+  },
+  {
+    id: "equipo-portatil",
+    title: "Equipo portátil calibrado",
+    description:
+      "Ecografía y valoración clínica en tu sala, con el mismo rigor de una consulta tradicional.",
+    icon: "scan",
+  },
+];
+
+/* ───────────────────────── Prueba social ───────────────────────── */
+
+export const testimonialsSection: SectionIntro & { exampleNotice: string } = {
+  id: "testimonios",
+  eyebrow: "Lo que dicen los tutores",
+  title: "Familias de Bogotá y la Sabana que ya viven la diferencia",
+  description:
+    "Casos reales de atención en casa: desde gatos nerviosos hasta perros mayores que ya no disfrutan del carro.",
+  exampleNotice:
+    "Testimonios de ejemplo para maquetar. Se reemplazan por reseñas reales antes de publicar.",
+};
+
+// TODO_CLIENTE: Reemplazar con testimonios reales (autores, mascotas, zonas y textos
+// son FICTICIOS). Al reemplazarlos, cambiar `status` a "confirmed" y pedir autorización
+// de uso al tutor. No publicar estos textos como reales.
+export const testimonials: Testimonial[] = [
+  {
+    // TODO_CLIENTE: testimonio de ejemplo
+    id: "t-gato-nervioso",
+    quote:
+      "Mi gato Milo se esconde apenas ve el guacal, así que ir a una clínica era imposible. Con Vetscan le hicieron la ecografía en la sala de la casa y estuvo tranquilo todo el tiempo.",
+    author: "María F.", // TODO_CLIENTE: nombre ficticio
+    petName: "Milo",
+    petType: "gato",
+    zone: "Chía", // TODO_CLIENTE: zona ficticia
+    serviceId: "ecografia-abdominal",
+    status: "example",
+  },
+  {
+    // TODO_CLIENTE: testimonio de ejemplo
+    id: "t-perro-geriatrico",
+    quote:
+      "Mi perrita Luna tiene 14 años y le cuesta caminar. Poder hacerle la consulta en casa, sin cargarla al carro ni esperar en una sala llena, nos cambió la vida.",
+    author: "Andrés R.", // TODO_CLIENTE: nombre ficticio
+    petName: "Luna",
+    petType: "perro",
+    zone: "Usaquén, Bogotá", // TODO_CLIENTE: zona ficticia
+    serviceId: "consulta",
+    status: "example",
+  },
+  {
+    // TODO_CLIENTE: testimonio de ejemplo
+    id: "t-cachorro-vacunas",
+    quote:
+      "Nuestro cachorro Simón recibió sus vacunas en casa, sin exponerlo a otros perros antes de tiempo. Fueron puntuales, claros y muy cariñosos con él.",
+    author: "Carolina G.", // TODO_CLIENTE: nombre ficticio
+    petName: "Simón",
+    petType: "perro",
+    zone: "Cajicá", // TODO_CLIENTE: zona ficticia
+    serviceId: "vacunacion",
+    status: "example",
+  },
+];
+
+/* ───────────────────────── Agendamiento (sección; la lógica vive en booking-config.ts) ───────────────────────── */
+
+export const bookingSection: BookingSection = {
+  id: "agendar",
+  eyebrow: "Agenda tu visita",
+  title: "Reserva la visita para tu mascota",
+  description:
+    "Elige el servicio, el día y la hora que mejor te queden. En cuatro pasos dejas tu visita lista.",
+  fallbackPrompt: "¿Prefieres escribirnos?",
+  fallbackCtaLabel: "Agendar por WhatsApp",
+  fallbackWhatsappMessage:
+    "Hola Vetscan, quiero agendar una visita veterinaria a domicilio.",
+};
+
+/* ───────────────────────── Preguntas frecuentes ───────────────────────── */
+/* Respuestas redactadas como propuesta: el cliente debe validarlas clínica y
+   comercialmente. `status: "todo"` = depende de un dato que aún no entrega. */
+
+export const faqSection: SectionIntro & { footerPrompt: string; footerCtaLabel: string; footerWhatsappMessage: string } = {
+  id: "preguntas-frecuentes",
+  eyebrow: "Preguntas frecuentes",
+  title: "Resolvemos tus dudas antes de la visita",
+  description:
+    "Lo que más nos preguntan los tutores antes de agendar. Si tu duda no está aquí, escríbenos.",
+  footerPrompt: "¿Tienes otra pregunta?",
+  footerCtaLabel: "Escríbenos por WhatsApp",
+  footerWhatsappMessage: "Hola Vetscan, tengo una duda antes de agendar.",
+};
+
+export const faqs: FaqItem[] = [
+  {
+    id: "preparacion-ecografia",
+    question: "¿Qué preparación necesita mi mascota para una ecografía abdominal?",
+    // TODO_CLIENTE: validar preparación con el médico veterinario.
+    answer:
+      "Por lo general se recomienda un ayuno de unas 8 a 12 horas (con agua disponible) y, según el caso, que la vejiga esté llena, por lo que conviene evitar que orine justo antes de la visita. La indicación exacta puede variar según la edad, el motivo del estudio y si toma medicamentos: al agendar te confirmamos la preparación para tu mascota.",
+    status: "example",
+  },
+  {
+    id: "duracion-resultados",
+    question: "¿Cuánto tiempo tarda la visita y cuándo entregan los resultados?",
+    // TODO_CLIENTE: confirmar duración real por servicio (ver `services[].duration`).
+    answer:
+      "La duración depende del servicio y del caso de tu mascota; te la confirmamos al agendar. El informe y los resultados de los estudios realizados durante la visita, como la ecografía, te los entregamos el mismo día.",
+    status: "example",
+  },
+  {
+    id: "medios-de-pago",
+    question: "¿Qué medios de pago aceptan en el domicilio?",
+    // TODO_CLIENTE: el cliente debe entregar los medios de pago reales.
+    answer:
+      "Te confirmamos los medios de pago disponibles en el domicilio al momento de agendar tu visita.",
+    status: "todo",
+  },
+  {
+    id: "reprogramar-cancelar",
+    question: "¿Qué pasa si necesito reprogramar o cancelar mi cita?",
+    // TODO_CLIENTE: confirmar política de cancelación (plazos y recargos, si aplican).
+    answer:
+      "Puedes reprogramar o cancelar tu cita fácilmente desde el correo de confirmación que recibes al agendar. Si prefieres, también puedes escribirnos por WhatsApp y te ayudamos.",
+    status: "example",
+  },
+];
+
+/* ───────────────────────── Footer y legales ───────────────────────── */
+
+export const footerContent: FooterContent = {
+  description:
+    "Medicina veterinaria y ecografía portátil a domicilio en Bogotá y la Sabana.",
+  quickLinksTitle: "Enlaces rápidos",
+  quickLinks: [
+    { label: "Servicios", href: "/#servicios" },
+    { label: "¿Por qué Vetscan?", href: "/#como-funciona" },
+    { label: "Cobertura", href: "/#cobertura" },
+    { label: "Testimonios", href: "/#testimonios" },
+    { label: "Agendar visita", href: "/#agendar" },
+    { label: "Preguntas frecuentes", href: "/#preguntas-frecuentes" },
+  ],
+  servicesTitle: "Servicios",
+  coverageTitle: "Cobertura",
+  contactTitle: "Contacto",
+  legalLinks: [
+    { label: "Política de tratamiento de datos", href: "/politica-de-privacidad" },
+    { label: "Términos y condiciones", href: "/terminos-y-condiciones" },
+  ],
+  legalNotice: "Todos los derechos reservados.",
+};
+
+export const whatsappMessages = {
+  /** Contacto general (footer). */
+  general: "Hola Vetscan, quiero más información.",
+  /** Botón flotante: dudas rápidas. */
+  quickQuestion: "Hola Vetscan, tengo una duda.",
+};
+
+/** Páginas legales (contenido pendiente de redacción/revisión legal por el cliente). */
+export const legalPages: Record<"privacidad" | "terminos", LegalPage> = {
+  privacidad: {
+    slug: "politica-de-privacidad",
+    title: "Política de tratamiento de datos personales",
+    description:
+      "Documento en preparación. El texto definitivo debe ser redactado o validado por el responsable legal de Vetscan (Ley 1581 de 2012).",
+  },
+  terminos: {
+    slug: "terminos-y-condiciones",
+    title: "Términos y condiciones",
+    description:
+      "Documento en preparación. El texto definitivo debe ser redactado o validado por el responsable legal de Vetscan.",
+  },
+};
 
 /* ───────────────────────── SEO ───────────────────────── */
 
@@ -332,3 +555,59 @@ function slugify(value: string): string {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "");
 }
+
+/* ───────────────────────── Navegación (navbar) ───────────────────────── */
+/* Rutas absolutas `/#id`: funcionan también desde las páginas legales. */
+
+export const navLinks: NavLink[] = [
+  { label: "Servicios", href: "/#servicios" },
+  { label: "Cómo funciona", href: "/#como-funciona" },
+  { label: "Cobertura", href: "/#cobertura" },
+  { label: "Testimonios", href: "/#testimonios" },
+  { label: "Preguntas", href: "/#preguntas-frecuentes" },
+];
+
+export const navCta: NavLink = { label: "Agendar visita", href: "/#agendar" };
+
+/* ───────────────────────── Servicios (sección) ───────────────────────── */
+
+export const servicesSection: ServicesSection = {
+  id: "servicios",
+  eyebrow: "Servicios",
+  title: "Todo lo que tu mascota necesita, sin salir de casa",
+  description:
+    "Atención veterinaria profesional a domicilio: desde la consulta general hasta la ecografía con equipo portátil.",
+  ctaLabel: "Agendar este servicio",
+  exampleNotice:
+    "Precios de ejemplo para maquetar. Se reemplazan por los valores reales antes de publicar.",
+};
+
+/* ───────────────────────── Cobertura (sección) ───────────────────────── */
+
+export const coverageSection: CoverageSection = {
+  id: "cobertura",
+  eyebrow: "Cobertura",
+  title: coverage.headline,
+  description: coverage.subheadline,
+  ctaPrompt: "¿No ves tu barrio o municipio?",
+  ctaLabel: "Consultar mi zona",
+  ctaWhatsappMessage:
+    "Hola Vetscan, quiero confirmar si atienden en mi zona. Mi barrio/municipio es: ",
+  exampleNotice:
+    "Zonas de ejemplo para maquetar. Se reemplazan por la cobertura real antes de publicar.",
+};
+
+/* ───────────────────────── Textos de interfaz ───────────────────────── */
+
+export const uiText: UiText = {
+  skipToContent: "Saltar al contenido",
+  openMenu: "Abrir menú",
+  closeMenu: "Cerrar menú",
+  menuLabel: "Menú principal",
+  quickWhatsappLabel: "¿Dudas? Escríbenos por WhatsApp",
+  priceStatus: {
+    confirmed: "",
+    example: "Precio de ejemplo",
+    todo: "Precio por confirmar",
+  },
+};
