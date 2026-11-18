@@ -1,0 +1,19 @@
+import { contact } from "@/data/vetscan-data";
+import { TODO_CLIENTE } from "@/data/types";
+
+/**
+ * URL de WhatsApp con mensaje prellenado.
+ * Mientras el número sea TODO_CLIENTE usa `wa.me/?text=` (abre el selector de
+ * contacto), de modo que ningún botón apunte a un número inventado.
+ */
+export function whatsappUrl(message: string): string {
+  const text = encodeURIComponent(message);
+  return contact.whatsapp === TODO_CLIENTE
+    ? `https://wa.me/?text=${text}`
+    : `https://wa.me/${contact.whatsapp}?text=${text}`;
+}
+
+/** true cuando el canal aún no tiene un dato real. */
+export function isContactPending(): boolean {
+  return contact.whatsapp === TODO_CLIENTE;
+}

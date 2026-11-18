@@ -1,0 +1,128 @@
+@import "tailwindcss";
+@import "../tokens/theme.css";
+
+/* ───────── Base ───────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: var(--header-height);
+  }
+
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    text-rendering: optimizeLegibility;
+    overflow-x: clip; /* nunca scroll horizontal */
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--color-ink);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  img,
+  svg {
+    max-width: 100%;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-action);
+    outline-offset: 3px;
+    border-radius: var(--radius-control);
+  }
+
+  ::selection {
+    background: var(--color-violet-200);
+    color: var(--color-ink);
+  }
+}
+
+/* ───────── Utilidades del sistema ───────── */
+
+/* Feedback táctil al presionar */
+@utility press {
+  transition:
+    transform var(--duration-fast) var(--ease-vet),
+    box-shadow var(--duration-base) var(--ease-vet),
+    background-color var(--duration-base) var(--ease-vet),
+    color var(--duration-base) var(--ease-vet),
+    border-color var(--duration-base) var(--ease-vet);
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+/* Celda bento base */
+@utility bento {
+  background: var(--color-canvas);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-bento);
+  box-shadow: var(--shadow-bento);
+}
+
+/* Celda bento con elevación al pasar el cursor */
+@utility bento-interactive {
+  background: var(--color-canvas);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-bento);
+  box-shadow: var(--shadow-bento);
+  transition:
+    transform var(--duration-base) var(--ease-vet),
+    box-shadow var(--duration-base) var(--ease-vet),
+    border-color var(--duration-base) var(--ease-vet);
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-bento-hover);
+    border-color: var(--color-line-strong);
+  }
+}
+
+/* Etiqueta pequeña sobre títulos */
+@utility eyebrow {
+  font-family: var(--font-display);
+  font-size: var(--text-caption);
+  line-height: var(--text-caption--line-height);
+  letter-spacing: var(--text-caption--letter-spacing);
+  font-weight: var(--text-caption--font-weight);
+  text-transform: uppercase;
+}
+
+/* Números alineados (precios, contadores) */
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Vidrio con fallback sólido */
+@utility glass {
+  background: var(--color-canvas);
+  @supports (backdrop-filter: blur(1px)) {
+    background: color-mix(in srgb, var(--color-canvas) 78%, transparent);
+    backdrop-filter: blur(14px) saturate(1.4);
+  }
+}
+
+/* ───────── Accesibilidad de movimiento ───────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

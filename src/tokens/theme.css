@@ -1,0 +1,162 @@
+/*
+ * Vetscan — Tokens de diseño (fuente única de verdad visual)
+ * Tailwind v4 es CSS-first: este archivo reemplaza a tailwind.config.ts.
+ *
+ * REGLA: los componentes usan SOLO clases semánticas (bg-canvas, text-ink,
+ * bg-action, shadow-bento, rounded-bento, py-section…). Cero hex sueltos.
+ *
+ * Colores derivados del logo medido: azul marino ≈ #032C7C, violeta ≈ #6C33B8.
+ *
+ * Proporción 60/30/10
+ *   60 %  canvas + pearl      (fondos)
+ *   30 %  ink + navy          (texto, estructura, confianza)
+ *   10 %  action + urgency    (CTA y acentos)
+ */
+
+@theme {
+  /* ───────── Paleta de marca (escalas) ───────── */
+  --color-navy-50: #eff4fc;
+  --color-navy-100: #dce6f8;
+  --color-navy-200: #b9ccf0;
+  --color-navy-300: #8aa8e3;
+  --color-navy-400: #5a82d0;
+  --color-navy-500: #2e5ab5;
+  --color-navy-600: #14409a;
+  --color-navy-700: #0a3489;
+  --color-navy-800: #032c7c; /* azul del logo */
+  --color-navy-900: #021e55;
+  --color-navy-950: #011238;
+
+  --color-violet-50: #f5f0fc;
+  --color-violet-100: #ebe1f9;
+  --color-violet-200: #d6c3f2;
+  --color-violet-300: #b99be8;
+  --color-violet-400: #9768d8;
+  --color-violet-500: #7e45c8;
+  --color-violet-600: #6c33b8; /* violeta del logo */
+  --color-violet-700: #5a2a9a;
+  --color-violet-800: #482279;
+  --color-violet-900: #351a5a;
+
+  /* ───────── Roles semánticos (lo que usan los componentes) ───────── */
+  /* Fondos y superficies */
+  --color-canvas: #ffffff; /* fondo base */
+  --color-pearl: #f6f4fa; /* fondo alterno / secciones suaves */
+  --color-pearl-deep: #edeaf4; /* hover de superficies, chips */
+  --color-line: #e3dfee; /* bordes y divisores */
+  --color-line-strong: #cfc9e0;
+
+  /* Texto (todos ≥ AA sobre canvas y pearl) */
+  --color-ink: #0b1633; /* títulos y cuerpo principal */
+  --color-ink-muted: #4a5470; /* cuerpo secundario */
+  --color-ink-subtle: #5f6785; /* captions, metadatos */
+  --color-ink-inverse: #ffffff;
+
+  /* Marca y acción — UN solo color de acción primaria */
+  --color-brand: var(--color-navy-800); /* identidad, titulares de marca */
+  --color-action: var(--color-violet-600); /* CTA primario */
+  --color-action-hover: var(--color-violet-700);
+  --color-action-soft: var(--color-violet-50);
+  --color-action-line: var(--color-violet-200);
+
+  /* Confianza / verificado / ahorro */
+  --color-trust: #0b7a70;
+  --color-trust-soft: #e3f5f2;
+
+  /* Urgencia / disponibilidad limitada (usar con mesura) */
+  --color-urgency: #cc4a1b;
+  --color-urgency-soft: #fdebe3;
+  --color-urgency-ink: #9a3412;
+
+  /* Canal WhatsApp (solo botón flotante y enlaces al canal) */
+  --color-whatsapp: #0f7f43;
+  --color-whatsapp-hover: #0b6a38;
+
+  /* Zona de contraste (bloques oscuros puntuales dentro del light-mode) */
+  --color-contrast: var(--color-navy-900);
+  --color-contrast-soft: var(--color-navy-800);
+
+  /* ───────── Tipografía ───────── */
+  /* Variables inyectadas por next/font en app/layout.tsx */
+  --font-display:
+    var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+  --font-sans:
+    var(--font-figtree), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+
+  /* Escala fluida (360 px → 1280 px). Cada token trae line-height/tracking. */
+  --text-display: clamp(2.375rem, 1.55rem + 3.6vw, 4.25rem);
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.03em;
+  --text-display--font-weight: 800;
+
+  --text-h1: clamp(2rem, 1.45rem + 2.4vw, 3.25rem);
+  --text-h1--line-height: 1.08;
+  --text-h1--letter-spacing: -0.025em;
+  --text-h1--font-weight: 800;
+
+  --text-h2: clamp(1.625rem, 1.3rem + 1.4vw, 2.375rem);
+  --text-h2--line-height: 1.15;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h2--font-weight: 700;
+
+  --text-h3: clamp(1.25rem, 1.12rem + 0.6vw, 1.5rem);
+  --text-h3--line-height: 1.25;
+  --text-h3--letter-spacing: -0.012em;
+  --text-h3--font-weight: 700;
+
+  --text-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  --text-lead--line-height: 1.55;
+
+  --text-body: 1rem;
+  --text-body--line-height: 1.65;
+
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.4;
+  --text-caption--letter-spacing: 0.08em;
+  --text-caption--font-weight: 700;
+
+  /* ───────── Espaciado ───────── */
+  /* La escala base de Tailwind (0.25rem) se conserva; se añaden ritmos de página. */
+  --spacing-section: clamp(4rem, 2.75rem + 5.5vw, 8rem); /* py entre secciones */
+  --spacing-section-sm: clamp(2.5rem, 1.9rem + 2.5vw, 4.5rem);
+  --spacing-gutter: clamp(1rem, 0.6rem + 1.8vw, 2rem); /* px lateral de página */
+  --spacing-bento: clamp(0.75rem, 0.55rem + 0.9vw, 1.25rem); /* gap del bento */
+
+  /* ───────── Contenedores ───────── */
+  --container-page: 76rem; /* max-w-page */
+  --container-prose: 40rem; /* max-w-prose-vet: textos largos */
+
+  /* ───────── Radios ───────── */
+  --radius-control: 0.75rem; /* inputs, botones md */
+  --radius-card: 1.125rem;
+  --radius-bento: 1.5rem; /* celdas bento */
+  --radius-bento-lg: 2rem; /* celda hero del bento */
+
+  /* ───────── Sombras sutiles (bento) ───────── */
+  --shadow-bento:
+    0 1px 2px rgb(11 22 51 / 0.04), 0 10px 28px -14px rgb(11 22 51 / 0.12);
+  --shadow-bento-hover:
+    0 2px 4px rgb(11 22 51 / 0.05), 0 18px 40px -16px rgb(11 22 51 / 0.2);
+  --shadow-float:
+    0 4px 8px rgb(11 22 51 / 0.06), 0 24px 56px -20px rgb(11 22 51 / 0.28);
+  --shadow-cta:
+    0 1px 0 rgb(255 255 255 / 0.22) inset, 0 10px 22px -8px rgb(108 51 184 / 0.55);
+  --shadow-cta-hover:
+    0 1px 0 rgb(255 255 255 / 0.22) inset, 0 14px 28px -8px rgb(108 51 184 / 0.7);
+
+  /* ───────── Movimiento ───────── */
+  --ease-vet: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Variables que no pertenecen a un namespace de utilidades de Tailwind */
+:root {
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+  --duration-slow: 300ms;
+  --header-height: 4.25rem;
+}
