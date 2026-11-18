@@ -19,7 +19,7 @@ interface StepDetailsProps {
   onValid: () => void;
 }
 
-const FIELD_ORDER: BookingField[] = ["fullName", "phone", "email", "address", "notes", "consent"];
+const FIELD_ORDER: BookingField[] = ["fullName", "petName", "phone", "email", "address", "notes", "consent"];
 
 /** Paso 3: datos esenciales con validación en el envío (mensajes enlazados con aria-describedby). */
 export function StepDetails({ details, onChange, onValid }: StepDetailsProps) {
@@ -78,6 +78,26 @@ export function StepDetails({ details, onChange, onValid }: StepDetailsProps) {
           aria-required="true"
           aria-invalid={Boolean(errors.fullName)}
           aria-describedby={describe("fullName")}
+          className={inputClass}
+        />
+      </Field>
+
+      <Field
+        id="booking-petName"
+        label={copy.fields.petName.label}
+        hint={copy.fields.petName.hint}
+        error={errors.petName}
+      >
+        <input
+          id="booking-petName"
+          name="petName"
+          type="text"
+          autoComplete="off"
+          value={details.petName}
+          onChange={(e) => update("petName", e.target.value)}
+          placeholder={copy.fields.petName.placeholder}
+          aria-invalid={Boolean(errors.petName)}
+          aria-describedby={describe("petName")}
           className={inputClass}
         />
       </Field>
@@ -171,6 +191,21 @@ export function StepDetails({ details, onChange, onValid }: StepDetailsProps) {
           {details.notes.length}/{bookingConfig.limits.notesMaxLength}
         </p>
       </Field>
+
+      {/* Campo trampa anti-bots: invisible y fuera del orden de tabulación. Un humano nunca lo llena. */}
+      <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+        <label>
+          Sitio web
+          <input
+            type="text"
+            name="website"
+            tabIndex={-1}
+            autoComplete="off"
+            value={details.website}
+            onChange={(e) => onChange({ website: e.target.value })}
+          />
+        </label>
+      </div>
 
       <div className="flex flex-col gap-1.5">
         <label className="flex cursor-pointer items-start gap-3">

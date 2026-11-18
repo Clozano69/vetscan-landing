@@ -3,29 +3,31 @@
 import { CircleAlert } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { bookingConfig, bookingCopy } from "@/data/booking-config";
+import { bookingCopy } from "@/data/booking-config";
 import { formatDayParts, formatLongDate, formatTime, toMinutes } from "@/lib/dates";
 import { cn } from "@/lib/cn";
-import { calendarService, type DayAvailability } from "@/services/calendarService";
+import { calendarService, type BookingSource, type DayAvailability } from "@/services/calendarService";
 
 interface StepScheduleProps {
   serviceId: string;
   selectedDate: string | null;
   selectedTime: string | null;
+  /** Al reprogramar: id del evento propio, que no debe bloquear horas vecinas. */
+  ignoreEventId?: string;
   onSelect: (date: string, time: string) => void;
 }
 
 type LoadState =
   | { status: "loading" }
   | { status: "error" }
-  | { status: "ready"; days: DayAvailability[] };
+  | { status: "ready"; days: DayAvailability[]; source: BookingSource };
 
 /**
  * Paso 2: franja de días + grilla de horas.
  * Las horas ya descuentan el buffer de desplazamiento (ver `calendarService`).
  * La fecha actual se calcula en el servicio dentro de un efecto, nunca en el render.
  */
-export function StepSchedule({ serviceId, selectedDate, selectedTime, onSelect }: StepScheduleProps) {
+export function StepSchedule({ serviceId, selectedDate, selectedTime, ignoreEventId, onSelect }: StepScheduleProps) {
   const copy = bookingCopy.schedule;
   const [state, setState] = useState<LoadState>({ status: "loading" });
   const [attempt, setAttempt] = useState(0);
@@ -34,9 +36,9 @@ export function StepSchedule({ serviceId, selectedDate, selectedTime, onSelect }
   useEffect(() => {
     let cancelled = false;
     calendarService
-      .getAvailability({ serviceId })
-      .then((days) => {
-        if (!cancelled) setState({ status: "ready", days });
+      .getAvailability({ serviceId, ignoreEventId })
+      .then((result) => {
+        if (!cancelled) setState({ status: "ready", days: result.days, source: result.source });
       })
       .catch(() => {
         if (!cancelled) setState({ status: "error" });
@@ -44,7 +46,7 @@ export function StepSchedule({ serviceId, selectedDate, selectedTime, onSelect }
     return () => {
       cancelled = true;
     };
-  }, [serviceId, attempt]);
+  }, [serviceId, ignoreEventId, attempt]);
 
   function retry() {
     setState({ status: "loading" });
@@ -85,7 +87,7 @@ export function StepSchedule({ serviceId, selectedDate, selectedTime, onSelect }
     );
   }
 
-  const { days } = state;
+  const { days, source } = state;
   const firstWithSlots = days.find((d) => d.slots.length > 0)?.date ?? days[0]?.date ?? null;
   const shownDate = viewDate ?? selectedDate ?? firstWithSlots;
   const shownDay = days.find((d) => d.date === shownDate);
@@ -176,7 +178,7 @@ export function StepSchedule({ serviceId, selectedDate, selectedTime, onSelect }
 
         <p className="text-small text-ink-subtle">
           {copy.timezoneNote}
-          {bookingConfig.simulated && ` ${copy.simulatedNote}`}
+          {source === "simulated" && ` ${copy.simulatedNote}`}
         </p>
       </fieldset>
     </div>

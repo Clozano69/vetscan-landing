@@ -46,7 +46,8 @@ Derivados generados (en `public/brand/` y `src/app/`): `vetscan-logo.png` (1024,
 - [ ] Medios de pago aceptados en el domicilio (el FAQ hoy no los menciona)
 - [ ] Textos legales: política de tratamiento de datos y términos y condiciones
 - [ ] Agenda: horario real de atención, duración por servicio, tiempo de desplazamiento entre visitas, anticipación mínima y política de cancelación/reprogramación
-- [ ] Elegir el sistema de agenda a conectar (Google Calendar, Cal.com o GoHighLevel) y correo remitente para confirmaciones/.ics
+- [x] Sistema de agenda: Google Calendar (cuenta de servicio) — falta cargar credenciales y el calendario del cliente
+- [ ] Correo remitente y proveedor para confirmaciones/.ics al cliente (Google no las envía con cuenta de servicio)
 - [ ] Fotografías y/o video (el hero usa hoy un medallón con el logo; ideal: mascota en casa + ecógrafo)
 
 ## Fuera de alcance en esta etapa

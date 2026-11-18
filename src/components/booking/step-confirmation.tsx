@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Icon, WhatsAppIcon } from "@/components/ui/icon";
 import { bookingConfig, bookingCopy } from "@/data/booking-config";
 import { services } from "@/data/vetscan-data";
+import { formatPhone } from "@/lib/booking-validation";
 import { googleCalendarUrl } from "@/lib/calendar-links";
 import { whatsappUrl } from "@/lib/contact";
 import { formatLongDate, formatTime } from "@/lib/dates";
@@ -28,6 +29,7 @@ export function StepConfirmation({ booking, onReschedule, onReset }: StepConfirm
 
   const rows: SummaryRow[] = [
     { key: "service", value: serviceName },
+    ...(request.customer.petName ? [{ key: "pet" as const, value: request.customer.petName }] : []),
     { key: "date", value: dateText },
     { key: "time", value: timeText },
     { key: "zone", value: request.zoneInput },
@@ -63,7 +65,12 @@ export function StepConfirmation({ booking, onReschedule, onReset }: StepConfirm
         </span>
         <div className="min-w-0">
           <p className="text-lead font-semibold text-ink">
-            {fill(copy.routed, { email: request.customer.email })}
+            {booking.status === "simulated"
+              ? copy.demoLead
+              : fill(copy.registered, {
+                  phone: formatPhone(request.customer.phone),
+                  email: request.customer.email,
+                })}
           </p>
           <p className="mt-1 text-small text-ink-subtle">
             {copy.codeLabel}: <span className="tabular font-bold text-ink">{booking.id}</span>

@@ -22,8 +22,10 @@ import { whatsappUrl } from "@/lib/contact";
 import { checkCoverage } from "@/lib/coverage";
 import { formatLongDate, formatTime } from "@/lib/dates";
 import {
+  BookingError,
   calendarService,
   type BookingConfirmation,
+  type BookingErrorCode,
   type BookingRequest,
 } from "@/services/calendarService";
 
@@ -45,7 +47,7 @@ export function BookingWidget() {
   const [rescheduling, setRescheduling] = useState(false);
   const [rescheduled, setRescheduled] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const [submitError, setSubmitError] = useState(false);
+  const [submitError, setSubmitError] = useState<BookingErrorCode | null>(null);
 
   const rootRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -105,26 +107,29 @@ export function BookingWidget() {
         email: details.email.trim(),
         address: details.address.trim(),
         notes: details.notes.trim(),
+        petName: details.petName.trim(),
       },
       consentAccepted: true,
+      honeypot: details.website,
     };
 
     setSubmitting(true);
-    setSubmitError(false);
+    setSubmitError(null);
     track("booking_submitted", { serviceId, reschedule: rescheduling });
     try {
       const result =
         rescheduling && booking
-          ? await calendarService.rescheduleBooking(booking.id, { date, time }, { ...booking, request })
+          ? await calendarService.rescheduleBooking(booking, request)
           : await calendarService.createBooking(request);
       setBooking(result);
       setRescheduled(rescheduling);
       setRescheduling(false);
       track(rescheduling ? "booking_rescheduled" : "booking_confirmed", { serviceId });
       setStep(4);
-    } catch {
-      setSubmitError(true);
-      track("booking_error", { serviceId });
+    } catch (error) {
+      const code = error instanceof BookingError ? error.code : "unknown";
+      setSubmitError(code);
+      track("booking_error", { serviceId, code });
     } finally {
       setSubmitting(false);
     }
@@ -132,6 +137,14 @@ export function BookingWidget() {
 
   function startReschedule() {
     setRescheduling(true);
+    setDate(null);
+    setTime(null);
+    setStep(2);
+  }
+
+  /** El horario elegido se ocupó mientras llenaba el formulario: volver a elegir. */
+  function chooseAnotherSlot() {
+    setSubmitError(null);
     setDate(null);
     setTime(null);
     setStep(2);
@@ -146,7 +159,7 @@ export function BookingWidget() {
     setBooking(null);
     setRescheduling(false);
     setRescheduled(false);
-    setSubmitError(false);
+    setSubmitError(null);
     setStep(1);
   }
 
@@ -163,7 +176,9 @@ export function BookingWidget() {
 
   const title =
     step === 4
-      ? rescheduled
+      ? booking?.status === "simulated"
+        ? bookingCopy.confirmation.titleDemo
+        : rescheduled
         ? bookingCopy.confirmation.titleReschedule
         : bookingCopy.confirmation.title
       : stepMeta.title;
@@ -199,6 +214,7 @@ export function BookingWidget() {
               serviceId={serviceId}
               selectedDate={date}
               selectedTime={time}
+              ignoreEventId={rescheduling ? booking?.eventId : undefined}
               onSelect={chooseSlot}
             />
           </div>
@@ -214,10 +230,22 @@ export function BookingWidget() {
             />
             {submitError && (
               <div role="alert" className="flex flex-col items-start gap-3 rounded-card bg-urgency-soft p-4">
-                <p className="font-semibold text-urgency-ink">{bookingCopy.errors.booking}</p>
-                <Button variant="secondary" href={failureWhatsapp}>
-                  {bookingCopy.errors.whatsappLabel}
-                </Button>
+                <p className="font-semibold text-urgency-ink">
+                  {submitError === "slot_taken"
+                    ? bookingCopy.errors.slotTaken
+                    : submitError === "rate_limited"
+                      ? bookingCopy.errors.rateLimited
+                      : bookingCopy.errors.booking}
+                </p>
+                {submitError === "slot_taken" ? (
+                  <Button variant="secondary" onClick={chooseAnotherSlot}>
+                    {bookingCopy.errors.slotTakenAction}
+                  </Button>
+                ) : (
+                  <Button variant="secondary" href={failureWhatsapp}>
+                    {bookingCopy.errors.whatsappLabel}
+                  </Button>
+                )}
               </div>
             )}
           </div>

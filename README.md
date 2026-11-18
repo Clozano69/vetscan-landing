@@ -12,8 +12,12 @@ Stack: Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · desplegable en
 | 2 · Sistema de diseño y tokens | ✅ Completa |
 | 3A · Navbar, hero final, servicios, cobertura | ✅ Completa (hero con medallón: falta fotografía real) |
 | 3B · Proceso, testimonios, FAQ, footer, botón flotante | ✅ Completa (widget de agenda reservado) |
-| 4 · Motor de agendamiento (BookingWidget) | ✅ Completa en modo simulado (falta conectar backend real) |
+| 4 · Motor de agendamiento (BookingWidget) | ✅ Conectado a Google Calendar (requiere variables; sin ellas funciona en modo demostración) |
 | 5 · Control de calidad | ⏳ Pendiente |
+
+## Variables de entorno
+
+Copia `.env.example` a `.env.local`. Guía completa de Google Cloud y Calendar: [`docs/google-calendar-setup.md`](docs/google-calendar-setup.md). Sin variables el agendamiento funciona en modo demostración.
 
 ## Comandos
 
@@ -27,7 +31,7 @@ npm run lint    # ESLint
 
 ```
 src/
-├─ app/                 rutas (layout, page, icon, opengraph-image, sistema-de-diseno)
+├─ app/                 rutas (layout, page, icon, opengraph-image, sistema-de-diseno, api/calendar/*)
 ├─ components/
 │  ├─ ui/               Button, Badge, Container, Icon, PulseLine, SectionHeading, WhatsAppFloat
 │  └─ sections/         navbar, mobile-menu, hero, services, process, coverage, testimonials, booking, faq, footer
@@ -35,7 +39,8 @@ src/
 │  ├─ vetscan-data.ts   ÚNICA fuente de contenido: marca, contacto, servicios, precios, cobertura
 │  ├─ booking-config.ts parámetros y textos del agendamiento
 │  └─ types.ts          tipos + marcador TODO_CLIENTE
-├─ services/            calendarService (interfaz + proveedor simulado)
+├─ services/            calendarService (cliente que llama a /api/calendar/*)
+├─ server/booking/      Google Calendar, disponibilidad, reservas, validación (solo servidor)
 ├─ lib/                 cn, format, contact, dates, coverage, booking-validation, calendar-links, analytics
 └─ tokens/theme.css     tokens de diseño (@theme de Tailwind v4)
 public/brand/           logo transparente
@@ -57,7 +62,7 @@ Ver checklist completo en [`docs/descubrimiento.md`](docs/descubrimiento.md): Wh
 ## Antes de publicar
 
 - Eliminar o proteger `/sistema-de-diseno`.
-- Conectar el backend de agenda y poner `bookingConfig.simulated = false` (ver D15).
+- Cargar las variables de Google Calendar en Vercel y probar una reserva real (ver `docs/google-calendar-setup.md`).
 - Quitar el `noindex` global de `src/app/layout.tsx`.
 - Reemplazar los testimonios, precios y cobertura de ejemplo (`status: "example"`) por datos reales.
 - Reemplazar `src/app/opengraph-image.png` por una imagen final.

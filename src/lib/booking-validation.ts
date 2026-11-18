@@ -4,10 +4,15 @@ export interface BookingDetails {
   email: string;
   address: string;
   notes: string;
+  /** Opcional. */
+  petName: string;
   consent: boolean;
+  /** Campo trampa anti-bots (oculto): debe quedar vacío. */
+  website: string;
 }
 
-export type BookingField = keyof BookingDetails;
+/** Campos visibles y validables del formulario. */
+export type BookingField = Exclude<keyof BookingDetails, "website">;
 export type BookingErrors = Partial<Record<BookingField, string>>;
 
 export const emptyDetails: BookingDetails = {
@@ -16,7 +21,9 @@ export const emptyDetails: BookingDetails = {
   email: "",
   address: "",
   notes: "",
+  petName: "",
   consent: false,
+  website: "",
 };
 
 /** Celular colombiano → "57XXXXXXXXXX" o null si no es válido. */
@@ -45,10 +52,15 @@ export function validateDetails(
 
   if (words.length < 2) errors.fullName = messages.fullName;
   if (!normalizeColombianPhone(details.phone)) errors.phone = messages.phone;
-  if (!EMAIL.test(details.email.trim())) errors.email = messages.email;
+  if (!isValidEmail(details.email)) errors.email = messages.email;
   if (details.address.trim().length < 8) errors.address = messages.address;
   if (details.notes.length > 300) errors.notes = messages.notes;
+  if (details.petName.trim().length > 60) errors.petName = messages.petName;
   if (!details.consent) errors.consent = messages.consent;
 
   return errors;
+}
+
+export function isValidEmail(value: string): boolean {
+  return EMAIL.test(value.trim());
 }

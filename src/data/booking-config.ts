@@ -1,10 +1,12 @@
 /**
  * Configuración y textos del motor de agendamiento (Fase 4).
  *
+ * La disponibilidad y las reservas se calculan en el SERVIDOR (src/server/booking) contra
+ * Google Calendar cuando existen GOOGLE_CALENDAR_ID, GOOGLE_SERVICE_ACCOUNT_EMAIL y
+ * GOOGLE_PRIVATE_KEY; si faltan, el servidor responde en modo demostración.
+ *
  * TODO_CLIENTE: horarios de atención, duración real de cada servicio, tiempo de
  * desplazamiento (buffer) y anticipación mínima son VALORES DE EJEMPLO.
- * Cuando exista un backend real (Google Calendar, Cal.com, GoHighLevel), la
- * disponibilidad sale de allí y este archivo solo conserva textos y límites.
  */
 
 import type { DataStatus } from "./types";
@@ -13,12 +15,6 @@ export type BookingStepId = 1 | 2 | 3 | 4;
 export const TOTAL_STEPS = 4;
 
 export const bookingConfig = {
-  /**
-   * true mientras no haya backend: la cita NO se envía a ningún sistema ni al equipo.
-   * La confirmación lo advierte con un aviso visible. Poner en false al conectar el servicio real.
-   */
-  simulated: true,
-
   timezone: "America/Bogota",
   /** Colombia no tiene horario de verano: UTC-5 fijo. */
   utcOffsetMinutes: -300,
@@ -35,9 +31,8 @@ export const bookingConfig = {
   bufferMinutes: 40,
   /** Anticipación mínima para reservar. */
   minLeadHours: 12,
-
-  /** Latencia simulada para que la interfaz muestre sus estados de carga. */
-  simulatedLatencyMs: { availability: 450, booking: 1000 },
+  /** Los eventos de todo el día (viaje, calamidad, personal) bloquean ese día completo. */
+  allDayEventsBlock: true,
 
   /** Duración estimada por servicio (minutos). Claves = `services[].id`. */
   serviceDurations: {
@@ -101,6 +96,11 @@ export const bookingCopy = {
     intro: "Con estos datos coordinamos la visita y te enviamos la confirmación.",
     fields: {
       fullName: { label: "Nombre completo", hint: "Nombre y apellido del tutor.", placeholder: "Ej. María Fernández" },
+      petName: {
+        label: "Nombre de tu mascota (opcional)",
+        hint: "Así identificamos tu cita en nuestra agenda.",
+        placeholder: "Ej. Milo",
+      },
       phone: {
         label: "Teléfono / WhatsApp",
         hint: "Celular colombiano de 10 dígitos.",
@@ -108,7 +108,7 @@ export const bookingCopy = {
       },
       email: {
         label: "Correo electrónico",
-        hint: "Te enviaremos la invitación de calendario (.ics) a este correo.",
+        hint: "Lo usaremos para contactarte y confirmar tu cita.",
         placeholder: "tucorreo@ejemplo.com",
       },
       address: {
@@ -130,6 +130,7 @@ export const bookingCopy = {
       email: "Ingresa un correo válido, por ejemplo nombre@correo.com.",
       address: "Escribe la dirección completa (mínimo 8 caracteres).",
       notes: "Las indicaciones no pueden superar 300 caracteres.",
+      petName: "El nombre de la mascota no puede superar 60 caracteres.",
       consent: "Debes autorizar el tratamiento de datos para continuar.",
     },
     errorSummary: "Revisa los campos marcados para continuar.",
@@ -138,8 +139,10 @@ export const bookingCopy = {
   confirmation: {
     title: "¡Cita registrada!",
     titleReschedule: "¡Cita reprogramada!",
-    routed:
-      "Tu solicitud fue enrutada a nuestro sistema de agenda. Te enviaremos la confirmación y la invitación de calendario a {email}.",
+    registered:
+      "Tu cita quedó registrada en nuestra agenda. Nuestro equipo te contactará al {phone} o a {email} para confirmar los detalles.",
+    demoLead: "Esta es una simulación de cómo se vería tu confirmación.",
+    titleDemo: "¡Simulación lista!",
     demoTitle: "Modo demostración",
     demoBody:
       "Esta solicitud todavía NO se envía a ningún sistema ni a nuestro equipo. Para agendar de verdad, escríbenos por WhatsApp con el resumen de tu cita.",
@@ -165,6 +168,7 @@ export const bookingCopy = {
 
   summaryLabels: {
     service: "Servicio",
+    pet: "Mascota",
     zone: "Zona",
     date: "Fecha",
     time: "Hora",
@@ -179,5 +183,8 @@ export const bookingCopy = {
       "No pudimos registrar tu cita en este momento. Inténtalo de nuevo o escríbenos por WhatsApp.",
     whatsappLabel: "Escribir por WhatsApp",
     whatsappMessage: "Hola Vetscan, tuve un problema al agendar en línea.",
+    slotTaken: "Ese horario acaba de ocuparse. Por favor elige otro.",
+    slotTakenAction: "Elegir otro horario",
+    rateLimited: "Hiciste varios intentos seguidos. Espera unos minutos o escríbenos por WhatsApp.",
   },
 } as const;
