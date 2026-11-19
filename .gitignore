@@ -42,3 +42,8 @@ next-env.d.ts
 
 # variables de ejemplo (esta SÍ se versiona; las reales van en .env.local)
 !.env.example
+
+# credenciales de cuentas de servicio de Google (nunca versionar)
+*-credentials.json
+service-account*.json
+vetscan-calendar-*.json

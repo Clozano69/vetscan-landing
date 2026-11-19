@@ -56,7 +56,7 @@ export function Hero() {
             alt={brand.logo.alt}
             width={brand.logo.width}
             height={brand.logo.height}
-            priority
+            loading="eager"
             sizes="(min-width: 1024px) 340px, (min-width: 640px) 300px, 260px"
             className="absolute left-1/2 top-[44%] size-[72%] -translate-x-1/2 -translate-y-1/2"
           />

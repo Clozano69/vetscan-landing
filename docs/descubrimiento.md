@@ -30,9 +30,8 @@ Derivados generados (en `public/brand/` y `src/app/`): `vetscan-logo.png` (1024,
 
 ## Datos que faltan del cliente (`TODO_CLIENTE`)
 - [ ] Razón social, NIT
-- [x] WhatsApp/teléfono 318 157 7351 e Instagram @vetscan.vet (entregados)
+- [x] WhatsApp/teléfono 318 157 7351, Instagram @vetscan97 y Facebook /vetscan (entregados)
 - [ ] Correo de contacto
-- [ ] Facebook (si aplica)
 - [ ] Dirección (¿hay sede o solo domicilio?) y horarios de atención
 - [ ] Precios reales de los 5 servicios (+ recargos por desplazamiento)
 - [ ] Localidades de Bogotá y municipios de la Sabana realmente cubiertos
@@ -48,6 +47,7 @@ Derivados generados (en `public/brand/` y `src/app/`): `vetscan-logo.png` (1024,
 - [ ] Agenda: horario real de atención, duración por servicio, tiempo de desplazamiento entre visitas, anticipación mínima y política de cancelación/reprogramación
 - [x] Sistema de agenda: Google Calendar (cuenta de servicio) — falta cargar credenciales y el calendario del cliente
 - [ ] Correo remitente y proveedor para confirmaciones/.ics al cliente (Google no las envía con cuenta de servicio)
+- [ ] Dirección y horarios de atención (para completar los datos estructurados de Google)
 - [ ] Fotografías y/o video (el hero usa hoy un medallón con el logo; ideal: mascota en casa + ecógrafo)
 
 ## Fuera de alcance en esta etapa

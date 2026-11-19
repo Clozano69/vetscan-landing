@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
-import { Icon, InstagramIcon, WhatsAppIcon } from "@/components/ui/icon";
+import { FacebookIcon, Icon, InstagramIcon, WhatsAppIcon } from "@/components/ui/icon";
 import { TODO_CLIENTE } from "@/data/types";
 import {
   brand,
@@ -11,7 +11,7 @@ import {
   services,
   whatsappMessages,
 } from "@/data/vetscan-data";
-import { instagramUrl, telUrl, whatsappUrl } from "@/lib/contact";
+import { facebookUrl, instagramUrl, telUrl, whatsappUrl } from "@/lib/contact";
 
 const linkTone =
   "py-2 text-contrast-muted transition-colors duration-(--duration-base) hover:text-contrast-ink";
@@ -36,6 +36,7 @@ function ColumnTitle({ children }: { children: string }) {
 /** Cierre: enlaces rápidos, cobertura, contacto, redes y legales. */
 export function SiteFooter() {
   const instagram = instagramUrl();
+  const facebook = facebookUrl();
   const tel = telUrl();
   const groups = coverage.groups.map((group) => ({
     ...group,
@@ -126,6 +127,19 @@ export function SiteFooter() {
                   >
                     <InstagramIcon size={18} />
                     @{contact.instagram}
+                  </a>
+                </li>
+              )}
+              {facebook && (
+                <li>
+                  <a
+                    href={facebook}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={iconLinkClass}
+                  >
+                    <FacebookIcon size={18} />
+                    Facebook
                   </a>
                 </li>
               )}

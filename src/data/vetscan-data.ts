@@ -64,8 +64,8 @@ export const contact: Contact = {
   phoneDisplay: "318 157 7351",
   phone: "573181577351",
   email: TODO_CLIENTE,
-  instagram: "vetscan.vet", // @vetscan.vet (entregado por el cliente)
-  facebook: TODO_CLIENTE,
+  instagram: "vetscan97", // https://www.instagram.com/vetscan97 (entregado por el cliente)
+  facebook: "vetscan", // https://www.facebook.com/vetscan (entregado por el cliente)
   address: TODO_CLIENTE, // servicio a domicilio: confirmar si hay sede
   hours: TODO_CLIENTE,
   timezone: "America/Bogota",

@@ -49,7 +49,7 @@ Registro de decisiones tomadas. Formato: decisión · motivo · cómo revertir.
 ## D11 · Repositorio y despliegue (sin publicar)
 - Repo GitHub **privado** `vetscan-landing`, rama `main`. Despliegue en Vercel (cuenta personal) con integración Git: cada push a `main` genera un despliegue.
 - **No se asigna el dominio vetscan.com.co** hasta que el cliente lo indique.
-- `robots: noindex` global en `src/app/layout.tsx` (marcado TEMPORAL) para que la URL `*.vercel.app` no se indexe. **Quitarlo al publicar.**
+- `noindex` global mientras no se publique. **Desde D17 se controla con la variable `SITE_INDEXABLE`** (ya no hay que editar código).
 
 ## D12 · Fase 3 (parte B): confianza, persuasión y cierre
 - Orden AIDA en `src/app/page.tsx`: Hero (Atención) → ¿Por qué Vetscan? (Interés) → Testimonios (Deseo) → Agendamiento (Acción) → FAQ (objeciones) → Footer (en `layout.tsx`).
@@ -57,7 +57,7 @@ Registro de decisiones tomadas. Formato: decisión · motivo · cómo revertir.
 - **Testimonios:** 3 reseñas **ficticias** marcadas `status: "example"` con comentarios `TODO_CLIENTE` en los datos y badge «Ejemplo» + nota visibles en la página. Sin calificaciones de estrellas (serían cifras inventadas). Al cargar reales, cambiar `status` a `"confirmed"`: el badge y la nota desaparecen solos.
 - **FAQ:** acordeón accesible (`aria-expanded`, `aria-controls`, `region`, `inert` en paneles cerrados, ↑ ↓ Inicio Fin, una abierta a la vez) + JSON-LD `FAQPage` generado desde los datos. Las respuestas son propuesta; la de **medios de pago** no inventa medios (`status: "todo"`).
 - **Footer y botón flotante** viven en `layout.tsx` (aparecen en todas las rutas). Botón flotante: solo ícono, 48 px, verde WhatsApp, sin texto, para no competir con el CTA violeta.
-- **Contacto real cargado:** WhatsApp/teléfono 318 157 7351 e Instagram @vetscan.vet. Correo, dirección y horario siguen `TODO_CLIENTE`.
+- **Contacto real cargado:** WhatsApp/teléfono 318 157 7351, Instagram @vetscan97 y Facebook facebook.com/vetscan (el Instagram anterior @vetscan.vet fue reemplazado por indicación del cliente). Correo, dirección y horario siguen `TODO_CLIENTE`.
 - **Legales:** `/politica-de-privacidad` y `/terminos-y-condiciones` son páginas provisionales `noindex` que dicen «documento en preparación». No se redactó texto legal (lo debe validar el cliente; Ley 1581 de 2012).
 - **Íconos:** `lucide-react`. Como v1 ya no trae íconos de marca, WhatsApp e Instagram son SVG propios en `components/ui/icon.tsx`.
 - **Hero y navegación:** el hero sigue siendo el provisional. El CTA secundario apunta a `#como-funciona` (antes `#servicios`, que no existe). Pendiente de la parte A de la Fase 3: navbar, hero final, servicios (bento), cobertura.
@@ -110,3 +110,28 @@ Alcance: Hero, Diferencial, Testimonios, Agendamiento (placeholder), FAQ, Footer
 - **Seguridad:** validación estricta server-side, honeypot, verificación de `Origin`, límite en memoria (5 reservas/10 min y 60 consultas/min por IP), tope de 8 KB, errores genéricos y logs sin datos personales ni llave. **Pendiente:** Vercel BotID/Firewall (el límite en memoria es por instancia).
 - **Limitación conocida:** una cuenta de servicio no puede invitar asistentes (requiere delegación de dominio), así que Google no envía correo/.ics al cliente. El correo queda en la descripción del evento. Enviar confirmaciones requiere un proveedor de correo (siguiente paso).
 - **Pruebas:** batería de extremo a extremo contra un Google Calendar falso que verifica la firma RS256 (60 casos: disponibilidad, buffer, todo el día, «Libre», cancelados, insert, patch, 409, 403, validación, honeypot, origen, rate limit, fallo de Google y modo demostración). **No se ha probado contra Google real** (requiere las credenciales del usuario).
+
+## D17 · Fase 5: calidad, SEO y rendimiento
+**Interruptor de publicación:** `SITE_INDEXABLE` (variable de entorno, `src/lib/site.ts`). Mientras no valga exactamente `"true"`: meta `noindex, nofollow`, `robots.txt` con `Disallow: /` y `sitemap.xml` vacío. **Para publicar:** `SITE_INDEXABLE=true` en Vercel (Production) y redesplegar; después asignar el dominio. `/sistema-de-diseno` y las páginas legales provisionales siguen `noindex` por su cuenta y `/sistema-de-diseno` debe eliminarse antes de publicar.
+
+**Lighthouse (móvil, build de producción, local):**
+| Ruta | Rendimiento | Accesibilidad | Mejores prácticas | SEO |
+|---|---|---|---|---|
+| `/` (modo publicado) | 96 | 100 | 100 | **100** |
+| `/` (modo no publicado) | 93–95 | 100 | 100 | 66 (solo por el `noindex` intencional) |
+| `/politica-de-privacidad`, `/terminos-y-condiciones` | 98 | 100 | 100 | — |
+| `/sistema-de-diseno` | 97 | 100 | 100 | — |
+CLS = 0 en todas. LCP **observado** 353 ms (sin throttling); el LCP de 2.8–3.1 s es la simulación de móvil con 4G lenta y CPU 4× (el elemento es el titular, texto). La cadena crítica es solo el HTML.
+
+**Cambios:**
+- **Datos estructurados** `VeterinaryCare` (+ `FAQPage` del FAQ) con SOLO datos reales: nombre, URL, logo, teléfono, redes (`sameAs`) y zona declarada (Bogotá y Sabana de Bogotá). **No** incluye dirección, horarios, calificaciones ni precios (no hay datos reales). Las zonas de cobertura de ejemplo NO se publican en `areaServed`; solo las `confirmed`. Al recibir dirección y horarios, añadirlos en `components/structured-data.tsx`.
+- `robots.ts`, `sitemap.ts` (solo la portada), `twitter:card`, `og:image:alt`.
+- **Imágenes:** formatos AVIF/WebP y tamaños intermedios (`imageSizes` hasta 512) → el logo se sirve a 512 px (13 KB) en vez de 640 px. `priority` (deprecado en Next 16) reemplazado por `loading="eager"`. Favicon de 256 → 96 px (55 KB → 11 KB).
+- **Probado y descartado:** `experimental.inlineCss` (sin mejora medible; es experimental). Fuentes con `display: optional` (la primera visita móvil se vería sin la tipografía de marca).
+- **Seguridad de repo:** reglas en `.gitignore` contra JSON de credenciales (`*-credentials.json`, `service-account*.json`, `vetscan-calendar-*.json`). Verificado: ningún `.json` de credenciales en el proyecto ni en el historial de Git.
+- **Contacto:** Instagram @vetscan97 (reemplaza a @vetscan.vet) y Facebook facebook.com/vetscan, en el footer y en `sameAs`.
+
+**No realizado / pendiente de decisión:**
+- **axe-core completo** (menú móvil y pasos del asistente): el intento de cargarlo desde un CDN en el navegador fue bloqueado por permisos y no se esquivó. Cubierto por Lighthouse (usa reglas de axe) y por las verificaciones manuales previas (teclado, ARIA, foco, contraste). Si se quiere, instalar `@axe-core/playwright` como devDependency y correrlo en local.
+- **Vercel BotID** en `/api/calendar/book`: requiere paquete + configuración en Vercel; mal configurado puede bloquear clientes reales, por eso no se activó sin confirmación.
+- **Correo de confirmación al cliente** (requiere elegir proveedor), **analítica real** (GA4/Meta Pixel: hoy `lib/analytics.ts` es un stub) y **imagen Open Graph definitiva** (hoy es el logo sobre fondo perla).

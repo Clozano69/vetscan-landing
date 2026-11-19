@@ -13,7 +13,7 @@ Stack: Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · desplegable en
 | 3A · Navbar, hero final, servicios, cobertura | ✅ Completa (hero con medallón: falta fotografía real) |
 | 3B · Proceso, testimonios, FAQ, footer, botón flotante | ✅ Completa (widget de agenda reservado) |
 | 4 · Motor de agendamiento (BookingWidget) | ✅ Conectado a Google Calendar (requiere variables; sin ellas funciona en modo demostración) |
-| 5 · Control de calidad | ⏳ Pendiente |
+| 5 · Control de calidad (Lighthouse, SEO, a11y, rendimiento) | ✅ Completa (quedan BotID, correo, analítica real y OG definitiva) |
 
 ## Variables de entorno
 
@@ -63,6 +63,6 @@ Ver checklist completo en [`docs/descubrimiento.md`](docs/descubrimiento.md): Wh
 
 - Eliminar o proteger `/sistema-de-diseno`.
 - Cargar las variables de Google Calendar en Vercel y probar una reserva real (ver `docs/google-calendar-setup.md`).
-- Quitar el `noindex` global de `src/app/layout.tsx`.
+- Poner `SITE_INDEXABLE=true` en Vercel (Production) y redesplegar (activa indexación, `robots.txt` y `sitemap.xml`).
 - Reemplazar los testimonios, precios y cobertura de ejemplo (`status: "example"`) por datos reales.
 - Reemplazar `src/app/opengraph-image.png` por una imagen final.

@@ -95,3 +95,20 @@ export function InstagramIcon({ size = 24, ...rest }: SvgProps) {
     </svg>
   );
 }
+
+/** Logotipo de Facebook (lucide ya no incluye íconos de marca). */
+export function FacebookIcon({ size = 24, ...rest }: SvgProps) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      width={size}
+      height={size}
+      fill="currentColor"
+      aria-hidden="true"
+      {...rest}
+    >
+      <path d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-.9.4-1.7 1.8-1.7h1.6V3.8s-1.3-.2-2.5-.2c-2.6 0-4.3 1.6-4.3 4.4v2.5H7.2v3.3H10V22h3.5Z" />
+    </svg>
+  );
+}

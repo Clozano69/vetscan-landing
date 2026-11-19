@@ -4,6 +4,7 @@ import { Faq } from "@/components/sections/faq";
 import { Hero } from "@/components/sections/hero";
 import { Process } from "@/components/sections/process";
 import { Services } from "@/components/sections/services";
+import { StructuredData } from "@/components/structured-data";
 import { Testimonials } from "@/components/sections/testimonials";
 
 /**
@@ -25,6 +26,7 @@ export default function HomePage() {
       <Testimonials />
       <Booking />
       <Faq />
+      <StructuredData />
     </main>
   );
 }

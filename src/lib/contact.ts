@@ -23,6 +23,11 @@ export function telUrl(): string | null {
   return contact.phone === TODO_CLIENTE ? null : `tel:+${contact.phone}`;
 }
 
+/** Página de Facebook o null si aún no está definida. */
+export function facebookUrl(): string | null {
+  return contact.facebook === TODO_CLIENTE ? null : `https://www.facebook.com/${contact.facebook}`;
+}
+
 /** Perfil de Instagram o null si aún no está definido. */
 export function instagramUrl(): string | null {
   return contact.instagram === TODO_CLIENTE

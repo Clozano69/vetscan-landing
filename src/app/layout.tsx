@@ -4,6 +4,7 @@ import { SiteFooter } from "@/components/sections/footer";
 import { Navbar } from "@/components/sections/navbar";
 import { WhatsAppFloat } from "@/components/ui/whatsapp-float";
 import { brand, seo, uiText } from "@/data/vetscan-data";
+import { isIndexable } from "@/lib/site";
 import "./globals.css";
 
 // Display: titulares con carácter (geométrica, cercana a la del logo).
@@ -27,8 +28,9 @@ export const metadata: Metadata = {
   keywords: seo.keywords,
   applicationName: brand.name,
   alternates: { canonical: "/" },
-  // TEMPORAL: sitio aún no publicado. Quitar este bloque cuando se autorice publicar.
-  robots: { index: false, follow: false },
+  // Sin SITE_INDEXABLE=true el sitio no se indexa (ver src/lib/site.ts).
+  robots: isIndexable() ? { index: true, follow: true } : { index: false, follow: false },
+  twitter: { card: "summary_large_image", title: seo.title, description: seo.description },
   openGraph: {
     type: "website",
     locale: "es_CO",

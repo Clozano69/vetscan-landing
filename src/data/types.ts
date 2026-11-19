@@ -61,6 +61,7 @@ export interface Contact {
   email: OrTodo<string>;
   /** Usuario de Instagram sin "@". */
   instagram: OrTodo<string>;
+  /** Ruta de la página de Facebook (facebook.com/{valor}). */
   facebook: OrTodo<string>;
   /** Servicio a domicilio: puede no existir sede física. */
   address: OrTodo<string>;

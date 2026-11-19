@@ -22,6 +22,7 @@ export function Navbar() {
             width={44}
             height={44}
             sizes="44px"
+            loading="eager"
             className="size-11 shrink-0"
           />
           <span className="truncate font-display text-lead font-extrabold tracking-tight text-brand">
