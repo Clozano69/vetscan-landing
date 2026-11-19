@@ -605,6 +605,7 @@ export const uiText: UiText = {
   closeMenu: "Cerrar menú",
   menuLabel: "Menú principal",
   quickWhatsappLabel: "¿Dudas? Escríbenos por WhatsApp",
+  quickContactRegion: "Contacto rápido",
   priceStatus: {
     confirmed: "",
     example: "Precio de ejemplo",

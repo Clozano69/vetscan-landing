@@ -1,4 +1,5 @@
 import { clientKey, isSameOrigin, rateLimit } from "@/server/booking/rate-limit";
+import { isBlockedBot } from "@/server/booking/botid";
 import { errorResponse, handleError, json, readJson } from "@/server/booking/http";
 import { rescheduleBooking } from "@/server/booking/service";
 import { parseReschedulePayload } from "@/server/booking/validate";
@@ -10,6 +11,7 @@ import { parseReschedulePayload } from "@/server/booking/validate";
  */
 export async function POST(request: Request) {
   if (!isSameOrigin(request)) return errorResponse("forbidden");
+  if (await isBlockedBot()) return errorResponse("forbidden");
   if (!rateLimit(`book:${clientKey(request)}`, 5, 10 * 60_000)) return errorResponse("rate_limited");
 
   const payload = parseReschedulePayload(await readJson(request));

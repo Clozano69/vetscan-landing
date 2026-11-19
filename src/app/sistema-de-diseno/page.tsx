@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
@@ -44,6 +45,9 @@ const shadows = [
 ];
 
 export default function DesignSystemPage() {
+  // Página interna: oculta (404) salvo en desarrollo o con SHOW_DESIGN_SYSTEM=true.
+  if (process.env.NODE_ENV === "production" && process.env.SHOW_DESIGN_SYSTEM !== "true") notFound();
+
   const featured = services.find((s) => s.featured) ?? services[0];
   const featuredPrice = describePrice(featured.price);
   const longest = [...services].sort((a, b) => b.name.length - a.name.length)[0];

@@ -245,4 +245,5 @@ export interface UiText {
   menuLabel: string;
   priceStatus: Record<DataStatus, string>;
   quickWhatsappLabel: string;
+  quickContactRegion: string;
 }

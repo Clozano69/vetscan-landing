@@ -111,7 +111,6 @@ export function StepSchedule({ serviceId, selectedDate, selectedTime, ignoreEven
                 type="button"
                 disabled={unavailable}
                 aria-pressed={active}
-                aria-label={`${formatLongDate(day.date)}${unavailable ? `, ${copy.unavailableDay}` : ""}`}
                 onClick={() => setViewDate(day.date)}
                 className={cn(
                   "press flex min-h-20 w-18 shrink-0 snap-start flex-col items-center justify-center gap-0.5 rounded-card border px-1 py-2 sm:w-auto",
@@ -124,6 +123,11 @@ export function StepSchedule({ serviceId, selectedDate, selectedTime, ignoreEven
                 <span className="text-caption font-bold uppercase tracking-wide">{label}</span>
                 <span className="tabular font-display text-h3 font-extrabold leading-none">{parts.day}</span>
                 <span className="text-caption">{parts.month}</span>
+                {/* Fecha completa solo para lectores: el nombre accesible incluye el texto visible. */}
+                <span className="sr-only">
+                  , {formatLongDate(day.date)}
+                  {unavailable ? `, ${copy.unavailableDay}` : ""}
+                </span>
               </button>
             );
           })}

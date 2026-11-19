@@ -107,7 +107,7 @@ Alcance: Hero, Diferencial, Testimonios, Agendamiento (placeholder), FAQ, Footer
 - **Disponibilidad:** horario base − eventos de `events.list` − buffer de 40 min antes y después − anticipación de 12 h. Eventos con hora ocupan su intervalo (los marcados «Libre» no); eventos de **todo el día bloquean el día completo** aunque Google los marque «Libre» (`allDayEventsBlock`); los cancelados no cuentan.
 - **Reserva:** revalida la hora contra el calendario justo antes de `events.insert` (409 `slot_taken` → la interfaz pide elegir otra). Duración y cobertura se recalculan en el servidor. Se añadió el campo opcional **nombre de la mascota** (va en el título del evento).
 - **Reprogramar:** `events.patch` solo sobre eventos con `extendedProperties.private.vetscanCode` igual al código de la cita (no se pueden editar eventos personales ni ajenos).
-- **Seguridad:** validación estricta server-side, honeypot, verificación de `Origin`, límite en memoria (5 reservas/10 min y 60 consultas/min por IP), tope de 8 KB, errores genéricos y logs sin datos personales ni llave. **Pendiente:** Vercel BotID/Firewall (el límite en memoria es por instancia).
+- **Seguridad:** validación estricta server-side, honeypot, verificación de `Origin`, límite en memoria (5 reservas/10 min y 60 consultas/min por IP), tope de 8 KB, errores genéricos y logs sin datos personales ni llave. Vercel BotID añadido en D18 (el límite en memoria es por instancia).
 - **Limitación conocida:** una cuenta de servicio no puede invitar asistentes (requiere delegación de dominio), así que Google no envía correo/.ics al cliente. El correo queda en la descripción del evento. Enviar confirmaciones requiere un proveedor de correo (siguiente paso).
 - **Pruebas:** batería de extremo a extremo contra un Google Calendar falso que verifica la firma RS256 (60 casos: disponibilidad, buffer, todo el día, «Libre», cancelados, insert, patch, 409, 403, validación, honeypot, origen, rate limit, fallo de Google y modo demostración). **No se ha probado contra Google real** (requiere las credenciales del usuario).
 
@@ -135,3 +135,25 @@ CLS = 0 en todas. LCP **observado** 353 ms (sin throttling); el LCP de 2.8–3.1
 - **axe-core completo** (menú móvil y pasos del asistente): el intento de cargarlo desde un CDN en el navegador fue bloqueado por permisos y no se esquivó. Cubierto por Lighthouse (usa reglas de axe) y por las verificaciones manuales previas (teclado, ARIA, foco, contraste). Si se quiere, instalar `@axe-core/playwright` como devDependency y correrlo en local.
 - **Vercel BotID** en `/api/calendar/book`: requiere paquete + configuración en Vercel; mal configurado puede bloquear clientes reales, por eso no se activó sin confirmación.
 - **Correo de confirmación al cliente** (requiere elegir proveedor), **analítica real** (GA4/Meta Pixel: hoy `lib/analytics.ts` es un stub) y **imagen Open Graph definitiva** (hoy es el logo sobre fondo perla).
+
+## D18 · Cierre de la demo (sin dominio, sin costo)
+**Vercel BotID (modo básico) en `/api/calendar/book` y `/api/calendar/reschedule`.**
+- Paquete `botid`; `withBotId()` en `next.config.ts`; protección en el cliente en `src/instrumentation-client.ts`; verificación en servidor en `src/server/booking/botid.ts`. Responde 403 si es bot (la interfaz muestra el error genérico con WhatsApp).
+- **Costo:** el modo básico es el predeterminado. **NO activar «Deep Analysis»** en Vercel → Firewall → Configure (es la opción de pago); el código no lo usa.
+- **Fail-open:** si `checkBotId()` lanza una excepción (configuración), se registra `[botid] verificación no disponible` y se continúa; validación, revalidación de la hora, rate limit, honeypot y origen siguen activos.
+- **Interruptor de emergencia:** `BOTID_ENABLED=false` en Vercel (y redesplegar) apaga BotID sin cambiar código, por si bloqueara clientes reales.
+- **Qué se verificó:** en local (`next dev` con `BOTID_DEV_BYPASS`): bot → 403, humano/sin simular → 400 de validación, GET de disponibilidad nunca bloqueado. En una *preview* de Vercel la librería llegó al servicio de verificación sin errores de configuración (el aviso «Possible misconfiguration» aparece solo para peticiones sin el token del navegador, como `curl`). Regresión de 60 pruebas del agendamiento: 60/60.
+- **Pendiente de validar en vivo (requiere el despliegue de producción, público):** (1) humano real: `fetch` desde la página a la ruta protegida con payload inválido debe dar 400, no 403; (2) bot: `curl` sin token debe dar 403. `vercel curl` NO sirve para esto (envía el bypass de protección de despliegue). Si (1) diera 403 → poner `BOTID_ENABLED=false`.
+
+**Imagen Open Graph definitiva** (`src/app/opengraph-image.tsx`): generada en el build con Plus Jakarta Sans y el logo; independiente del dominio. Lee los archivos con `fs` dentro de una función `use cache` y **rutas literales** (con rutas variables Turbopack traza todo el proyecto). `fetch(new URL(..., import.meta.url))` NO funciona con archivos locales en Node. Los hex del archivo duplican los tokens (Satori no lee variables CSS) y están comentados con su token.
+
+**Páginas de error con marca:** `not-found.tsx` (404) y `error.tsx`, ambas con salida por WhatsApp y `noindex`.
+
+**`/sistema-de-diseno`:** responde 404 en producción salvo `SHOW_DESIGN_SYSTEM=true` (siempre visible en desarrollo). Ya no hay que eliminarla antes de publicar.
+
+**Accesibilidad con axe-core 4.14 (Playwright + Chrome, fuera del repo):** 18 estados auditados (portada 375/1280, menú móvil abierto, los 4 pasos del asistente y el paso 3 con errores, páginas legales y 404) con reglas WCAG 2.0/2.1/2.2 A-AA + buenas prácticas. Encontró 2 problemas que Lighthouse no detecta, ya corregidos: (1) **`label-content-name-mismatch`** (WCAG 2.5.3): los botones de día tenían `aria-label` sin el texto visible → ahora el nombre accesible incluye el texto visible y la fecha completa va en un `sr-only`; (2) **`region`**: el botón flotante de WhatsApp quedaba fuera de landmarks → ahora está en un `<aside aria-label="Contacto rápido">`. Resultado final: **0 violaciones**. «Sin decidir» restantes: los números decorativos 1-2-3 (aria-hidden) y textos temporalmente tapados por el menú/botón flotante (axe no calcula el fondo); los colores de esos textos usan tokens ya verificados ≥ 4.5:1.
+
+**Analítica: NO implementada a propósito.**
+- GA4 y Meta Pixel necesitan un ID del cliente y, al usar cookies, un aviso/consentimiento (Ley 1581). Hacerlo sin el ID sería código muerto.
+- Vercel Web Analytics (sin cookies, plan Hobby) no permite eventos personalizados en Hobby → no serviría para medir el embudo de agendamiento (`track()` actual: servicio → hora → envío → confirmación).
+- Cuando el cliente tenga una propiedad GA4: darme el ID (`G-XXXXXXX`), conectar `lib/analytics.ts` y añadir banner de consentimiento.
