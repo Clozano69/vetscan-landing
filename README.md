@@ -13,7 +13,8 @@ Stack: Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · desplegable en
 | 3A · Navbar, hero final, servicios, cobertura | ✅ Completa (hero con medallón: falta fotografía real) |
 | 3B · Proceso, testimonios, FAQ, footer, botón flotante | ✅ Completa (widget de agenda reservado) |
 | 4 · Motor de agendamiento (BookingWidget) | ✅ Conectado a Google Calendar (requiere variables; sin ellas funciona en modo demostración) |
-| 5 · Control de calidad (Lighthouse, SEO, a11y, rendimiento, BotID, OG) | ✅ Completa. Pendiente del cierre: dominio, indexación, correo, analítica y validar BotID en vivo |
+| 5 · Control de calidad (Lighthouse, SEO, a11y, rendimiento, BotID, OG) | ✅ Completa (BotID y Google Calendar validados en producción) |
+| 6 · Publicación (datos reales, correo, analítica, calendario del cliente, dominio, indexación) | ⏸️ En pausa hasta que el cliente apruebe la demo y realice el pago (ver D19 en `docs/decisiones.md`) |
 
 ## Variables de entorno
 

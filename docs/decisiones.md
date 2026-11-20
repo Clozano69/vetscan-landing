@@ -157,3 +157,15 @@ CLS = 0 en todas. LCP **observado** 353 ms (sin throttling); el LCP de 2.8–3.1
 - GA4 y Meta Pixel necesitan un ID del cliente y, al usar cookies, un aviso/consentimiento (Ley 1581). Hacerlo sin el ID sería código muerto.
 - Vercel Web Analytics (sin cookies, plan Hobby) no permite eventos personalizados en Hobby → no serviría para medir el embudo de agendamiento (`track()` actual: servicio → hora → envío → confirmación).
 - Cuando el cliente tenga una propiedad GA4: darme el ID (`G-XXXXXXX`), conectar `lib/analytics.ts` y añadir banner de consentimiento.
+
+## D19 · Fase 6 en pausa (demo lista para presentar al cliente)
+- **Fecha:** 2026-11-19. Las fases 1–5 están completas y la demo está desplegada en Vercel (sin dominio, `noindex`).
+- **Decisión:** la Fase 6 (publicación) se pausa hasta que el cliente apruebe la demo y realice el pago. No hay una Fase 7 planificada.
+- **Estado de la demo:** contenido de ejemplo señalado como tal en la página (precios, cobertura, testimonios). Las reservas de la demo se escriben en un calendario de prueba, no en el del cliente. BotID y la escritura en Google Calendar validados en producción (D18).
+- **Al retomar, en este orden:**
+  1. Recoger los datos del cliente (checklist de `docs/descubrimiento.md`): precios, cobertura, reseñas, duraciones, horarios, medios de pago, correo, dirección, razón social/NIT, textos legales, fotos y logo vectorial.
+  2. Reemplazar todo `status: "example"` / `TODO_CLIENTE` en `src/data/vetscan-data.ts` y completar los datos estructurados (dirección y horarios) en `components/structured-data.tsx`.
+  3. Correo de confirmación al cliente: elegir proveedor y correo remitente (Google no envía invitaciones con cuenta de servicio, ver D16).
+  4. Analítica: ID de GA4 del cliente, conectar `lib/analytics.ts` y añadir banner de consentimiento (ver D18).
+  5. Calendario del cliente: cambiar `GOOGLE_CALENDAR_ID` y compartirlo con la cuenta de servicio.
+  6. Dominio `vetscan.com.co` en Vercel, `SITE_INDEXABLE=true` en Production y redespliegue; verificar en Search Console y enviar el sitemap.
