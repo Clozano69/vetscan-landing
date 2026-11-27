@@ -34,7 +34,7 @@ npm run lint    # ESLint
 src/
 ├─ app/                 rutas (layout, page, icon, opengraph-image, sistema-de-diseno, api/calendar/*)
 ├─ components/
-│  ├─ vendor/           ElectricBorder y JellyRadio (React Bits)
+│  ├─ vendor/           ElectricBorder, JellyRadio y OrbitImages (React Bits)
 │  ├─ ui/               Button, Badge, Container, Icon, PulseLine, SectionHeading, WhatsAppFloat, PawPrint, PawEmblem, BrandWordmark
 │  └─ sections/         navbar, mobile-menu, hero, services, process, coverage, testimonials, arrival, booking, faq, footer
 ├─ data/

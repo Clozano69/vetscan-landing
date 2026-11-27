@@ -194,3 +194,10 @@ CLS = 0 en todas. LCP **observado** 353 ms (sin throttling); el LCP de 2.8–3.1
 - **Descartado:** una primera versión con ilustraciones en órbita; se pidió que giraran los comentarios.
 - **Comportamiento:** cada comentario se detiene 6 s al frente (`HOLD_MS`); arrastre, clic, flechas, puntos y pausa. Con `prefers-reduced-motion` queda la cuadrícula.
 - **Corrección:** el borde eléctrico de la barra desbordaba 36 px en 1024 px; la barra ahora recorta en horizontal.
+
+## D23 · Órbita de ilustraciones en «¿Por qué Vetscan?»
+- **Fecha:** 2026-11-27. Solo interfaz; agendamiento sin cambios.
+- **Archivos:** `components/vendor/OrbitImages.*` (React Bits, componente de Dominik Koch), `components/process-orbit.tsx` y `public/brand/orbit/*.svg`.
+- **Ubicación:** franja propia entre los tres pasos y los beneficios clínicos. Los pasos siguen en cuadrícula.
+- **Comportamiento:** decorativa (`aria-hidden`), se frena al pasar el cursor y queda quieta con `prefers-reduced-motion`. No tiene botón de pausa.
+- **Pendiente:** el proyecto no tiene fotos reales; se cambian en `processSection.orbitImages`.

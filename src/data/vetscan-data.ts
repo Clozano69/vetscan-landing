@@ -303,7 +303,12 @@ export const coverage: Coverage = {
 
 /* ───────────────────────── ¿Por qué Vetscan? / Cómo funciona ───────────────────────── */
 
-export const processSection: SectionIntro = {
+export const processSection: SectionIntro & { orbitImages: string[] } = {
+  // Decorativas. TODO_CLIENTE: son ilustraciones de marca; reemplazar por fotos reales
+  // (con autorización) guardadas en `public/`.
+  orbitImages: ["huella", "casa", "consulta", "perro", "ecografia", "vacuna", "gato"].map(
+    (name) => `/brand/orbit/${name}.svg`,
+  ),
   id: "como-funciona",
   eyebrow: "¿Por qué Vetscan?",
   title: "El veterinario llega a tu casa, con todo lo necesario",

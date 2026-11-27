@@ -1,3 +1,4 @@
+import { ProcessOrbit } from "@/components/process-orbit";
 import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/ui/icon";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -14,7 +15,7 @@ export function Process() {
     <section
       id={processSection.id}
       aria-labelledby="process-title"
-      className="bg-pearl py-section"
+      className="overflow-x-clip bg-pearl py-section"
     >
       <Container className="flex flex-col gap-12 md:gap-16">
         <SectionHeading
@@ -50,6 +51,8 @@ export function Process() {
             </li>
           ))}
         </ol>
+
+        <ProcessOrbit images={processSection.orbitImages} />
 
         {/* Beneficios clínicos (zona de contraste) */}
         <div className="rounded-bento-lg bg-contrast p-6 sm:p-8 lg:p-12">
