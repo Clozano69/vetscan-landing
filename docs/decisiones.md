@@ -196,8 +196,17 @@ CLS = 0 en todas. LCP **observado** 353 ms (sin throttling); el LCP de 2.8–3.1
 - **Corrección:** el borde eléctrico de la barra desbordaba 36 px en 1024 px; la barra ahora recorta en horizontal.
 
 ## D23 · Órbita de ilustraciones en «¿Por qué Vetscan?»
+- **Retirada el 2026-11-27 a pedido:** se borraron el componente y sus ilustraciones (siguen en el commit `3949e49`).
 - **Fecha:** 2026-11-27. Solo interfaz; agendamiento sin cambios.
 - **Archivos:** `components/vendor/OrbitImages.*` (React Bits, componente de Dominik Koch), `components/process-orbit.tsx` y `public/brand/orbit/*.svg`.
 - **Ubicación:** franja propia entre los tres pasos y los beneficios clínicos. Los pasos siguen en cuadrícula.
 - **Comportamiento:** decorativa (`aria-hidden`), se frena al pasar el cursor y queda quieta con `prefers-reduced-motion`. No tiene botón de pausa.
 - **Pendiente:** el proyecto no tiene fotos reales; se cambian en `processSection.orbitImages`.
+
+## D24 · Fondo de hilos detrás de los pasos
+- **Fecha:** 2026-11-27. Solo interfaz; agendamiento sin cambios.
+- **Archivos:** `components/vendor/WebThreads.{jsx,css}` (React Bits, variante JS) montado en `sections/process.tsx`; las props están en la constante `threads`.
+- **Capas:** fondo en `z-0` con `pointer-events: none`; tarjetas y bloque de beneficios en `z-10`. Cubre los pasos y asoma a los lados del bloque; no llega al encabezado.
+- El bloque «Beneficios clínicos de atender en casa» se retiró y se restauró el mismo día, antes de publicar.
+- Con `prefers-reduced-motion` queda quieto; sin WebGL2 no se dibuja.
+- Se probó `Ferrofluid` como reemplazo y se descartó: en modo claro casi no se percibía.
