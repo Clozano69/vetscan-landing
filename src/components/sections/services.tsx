@@ -1,3 +1,5 @@
+import { BookingCtaBorder } from "@/components/booking-cta-border";
+import { ServiceFilter } from "@/components/service-filter";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/ui/icon";
@@ -22,7 +24,7 @@ export function Services() {
     <section
       id={servicesSection.id}
       aria-labelledby="services-title"
-      className="bg-canvas py-section"
+      className="overflow-x-clip bg-canvas py-section"
     >
       <Container className="flex flex-col gap-12">
         <SectionHeading
@@ -32,7 +34,12 @@ export function Services() {
           description={servicesSection.description}
         />
 
-        <ul className="grid grid-cols-1 gap-bento md:grid-cols-2 lg:grid-cols-3">
+        <ServiceFilter
+          options={servicesSection.filters}
+          label={servicesSection.filterLabel}
+          status={servicesSection.filterStatus}
+        >
+        <ul data-service-grid="" className="grid grid-cols-1 gap-bento md:grid-cols-2 lg:grid-cols-3">
           {ordered.map((service) => {
             const featured = !!service.featured;
             const price = describePrice(service.price);
@@ -44,6 +51,7 @@ export function Services() {
             return (
               <li
                 key={service.id}
+                data-service={service.id}
                 className={cn(
                   "min-w-0",
                   featured && "md:col-span-2 lg:row-span-2",
@@ -123,20 +131,22 @@ export function Services() {
                       )}
                     </div>
 
-                    <Button
-                      variant={featured ? "inverse" : "ghost"}
-                      href={whatsappUrl(service.whatsappMessage)}
-                      className={cn("self-start", !featured && "-ml-3")}
-                    >
-                      {servicesSection.ctaLabel}
-                      <Icon name="arrow-right" size={18} />
-                    </Button>
+                    <BookingCtaBorder tone={featured ? "dark" : "light"} emphasis="secondary" className={cn("self-start", !featured && "-ml-3")}>
+                      <Button
+                        variant={featured ? "inverse" : "ghost"}
+                        href={whatsappUrl(service.whatsappMessage)}
+                      >
+                        {servicesSection.ctaLabel}
+                        <Icon name="arrow-right" size={18} />
+                      </Button>
+                    </BookingCtaBorder>
                   </div>
                 </article>
               </li>
             );
           })}
         </ul>
+        </ServiceFilter>
 
         {hasPlaceholders && (
           <p className="mx-auto max-w-prose-vet text-center text-small text-ink-subtle">

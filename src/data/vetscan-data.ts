@@ -38,6 +38,9 @@ import {
 
 /* ───────────────────────── Marca ───────────────────────── */
 
+/** Nombre partido para la marca «Vet [huella] Scan». */
+export const wordmark = { start: "Vet", end: "Scan" };
+
 export const brand: Brand = {
   name: "Vetscan",
   legalName: TODO_CLIENTE,
@@ -588,6 +591,14 @@ export const servicesSection: ServicesSection = {
   description:
     "Atención veterinaria profesional a domicilio: desde la consulta general hasta la ecografía con equipo portátil.",
   ctaLabel: "Agendar este servicio",
+  filterLabel: "Filtrar servicios por tipo",
+  // `serviceIds: null` = todos.
+  filters: [
+    { value: "todos", label: "Todos", serviceIds: null },
+    { value: "diagnostico", label: "Diagnóstico", serviceIds: ["ecografia-abdominal", "laboratorio"] },
+    { value: "cuidado", label: "Cuidado", serviceIds: ["consulta", "vacunacion", "procedimientos-basicos"] },
+  ],
+  filterStatus: "Servicios mostrados: {count}",
   exampleNotice:
     "Precios de ejemplo para maquetar. Se reemplazan por los valores reales antes de publicar.",
 };

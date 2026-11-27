@@ -178,6 +178,43 @@
   }
 }
 
+/* ───────── Filtro de servicios (JellyRadio) ───────── */
+/* El componente quita el contorno del foco: se repone sobre la «piel» del chip. */
+.service-filter .jelly-radio__chip:focus-visible .jelly-radio__skin {
+  outline: 2px solid var(--color-action);
+  outline-offset: 2px;
+}
+
+.service-filter .jelly-radio__skin {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+/* En 360 px los tres chips deben caber en una línea. */
+@media (max-width: 24rem) {
+  .service-filter .jelly-radio {
+    --jr-px: 14px !important;
+  }
+}
+
+/* Con filtro activo las celdas pierden sus tamaños de bento (gana a las utilidades). */
+[data-service-grid][data-filtered] > li {
+  grid-column: auto;
+  grid-row: auto;
+}
+
+@media (min-width: 48rem) {
+  [data-service-grid][data-filtered="2"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 48rem) and (max-width: 63.999rem) {
+  [data-service-grid][data-filtered="3"] > li:last-child {
+    grid-column: span 2;
+  }
+}
+
 /* ───────── Accesibilidad de movimiento ───────── */
 @media (prefers-reduced-motion: reduce) {
   *,

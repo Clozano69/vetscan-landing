@@ -229,6 +229,9 @@ export interface LegalPage {
 export interface ServicesSection extends SectionIntro {
   ctaLabel: string;
   exampleNotice: string;
+  filterLabel: string;
+  filters: ServiceFilterOption[];
+  filterStatus: string;
 }
 
 export interface CoverageSection extends SectionIntro {
@@ -236,6 +239,13 @@ export interface CoverageSection extends SectionIntro {
   ctaLabel: string;
   ctaWhatsappMessage: string;
   exampleNotice: string;
+}
+
+export interface ServiceFilterOption {
+  value: string;
+  label: string;
+  /** null = todos los servicios. */
+  serviceIds: string[] | null;
 }
 
 export interface UiText {

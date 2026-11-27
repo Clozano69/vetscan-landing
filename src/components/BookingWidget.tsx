@@ -1,5 +1,6 @@
 "use client";
 
+import { BookingCtaBorder } from "@/components/booking-cta-border";
 import { ArrowLeft, Loader2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { BookingSummary, type SummaryRow } from "@/components/booking/booking-summary";
@@ -274,30 +275,34 @@ export function BookingWidget() {
           )}
 
           {step < 3 ? (
-            <Button
-              size="lg"
-              disabled={!canContinue}
-              onClick={step === 1 ? goNextFromService : () => setStep(3)}
-              className="w-full sm:w-auto"
-            >
-              {bookingCopy.buttons.next}
-            </Button>
+            <BookingCtaBorder active={canContinue} className="w-full sm:w-auto">
+              <Button
+                size="lg"
+                disabled={!canContinue}
+                onClick={step === 1 ? goNextFromService : () => setStep(3)}
+                className="w-full sm:w-auto"
+              >
+                {bookingCopy.buttons.next}
+              </Button>
+            </BookingCtaBorder>
           ) : (
-            <Button
-              size="lg"
-              type="submit"
-              form={DETAILS_FORM_ID}
-              disabled={submitting}
-              aria-busy={submitting}
-              className="w-full sm:w-auto"
-            >
-              {submitting && <Loader2 aria-hidden="true" size={18} className="animate-spin" />}
-              {submitting
-                ? bookingCopy.buttons.confirming
-                : rescheduling
-                  ? bookingCopy.buttons.confirmReschedule
-                  : bookingCopy.buttons.confirm}
-            </Button>
+            <BookingCtaBorder active={!submitting} className="w-full sm:w-auto">
+              <Button
+                size="lg"
+                type="submit"
+                form={DETAILS_FORM_ID}
+                disabled={submitting}
+                aria-busy={submitting}
+                className="w-full sm:w-auto"
+              >
+                {submitting && <Loader2 aria-hidden="true" size={18} className="animate-spin" />}
+                {submitting
+                  ? bookingCopy.buttons.confirming
+                  : rescheduling
+                    ? bookingCopy.buttons.confirmReschedule
+                    : bookingCopy.buttons.confirm}
+              </Button>
+            </BookingCtaBorder>
           )}
         </div>
       )}

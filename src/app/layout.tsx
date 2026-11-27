@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Figtree, Plus_Jakarta_Sans } from "next/font/google";
 import { SiteFooter } from "@/components/sections/footer";
 import { Navbar } from "@/components/sections/navbar";
+import { PawEmblemSprite } from "@/components/ui/paw-emblem";
 import { WhatsAppFloat } from "@/components/ui/whatsapp-float";
 import { brand, seo, uiText } from "@/data/vetscan-data";
 import { isIndexable } from "@/lib/site";
@@ -58,6 +59,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a href="#contenido" className="skip-link">
           {uiText.skipToContent}
         </a>
+        <PawEmblemSprite />
         <Navbar />
         {children}
         <SiteFooter />

@@ -1,3 +1,5 @@
+import { BookingCtaBorder } from "@/components/booking-cta-border";
+import { BrandWordmark } from "@/components/ui/brand-wordmark";
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -15,7 +17,7 @@ export function Navbar() {
     <header className="glass sticky top-0 z-50 border-b border-line">
       <Container className="flex h-(--header-height) items-center justify-between gap-4">
         <Link href="/" className="press flex min-w-0 items-center gap-2.5 rounded-control">
-          {/* alt vacío: el texto «Vetscan» adjunto ya nombra el enlace */}
+          {/* alt vacío: la marca adjunta ya nombra el enlace */}
           <Image
             src={brand.logo.src}
             alt=""
@@ -25,9 +27,7 @@ export function Navbar() {
             loading="eager"
             className="size-11 shrink-0"
           />
-          <span className="truncate font-display text-lead font-extrabold tracking-tight text-brand">
-            {brand.name}
-          </span>
+          <BrandWordmark className="text-lead" />
         </Link>
 
         <nav aria-label={uiText.menuLabel} className="hidden lg:block">
@@ -47,9 +47,11 @@ export function Navbar() {
 
         <div className="flex items-center gap-2">
           <div className="hidden sm:block">
-            <Button variant="secondary" href={navCta.href}>
-              {navCta.label}
-            </Button>
+            <BookingCtaBorder emphasis="secondary">
+              <Button variant="secondary" href={navCta.href}>
+                {navCta.label}
+              </Button>
+            </BookingCtaBorder>
           </div>
           <MobileMenu
             links={navLinks}

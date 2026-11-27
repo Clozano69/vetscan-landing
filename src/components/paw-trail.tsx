@@ -194,6 +194,7 @@ export function PawTrail({ children }: { children: ReactNode }) {
     const reduced = window.matchMedia(REDUCED_QUERY);
     let frame = 0;
     let shown = 0;
+    let synced = false;
 
     const update = () => {
       frame = 0;
@@ -201,6 +202,15 @@ export function PawTrail({ children }: { children: ReactNode }) {
         ? Number.POSITIVE_INFINITY
         : window.innerHeight * REVEAL_LINE - root.getBoundingClientRect().top;
 
+      // Primera pasada: poner cada huella en su estado, sin apagarlas antes.
+      if (!synced) {
+        synced = true;
+        nodes.forEach((node, i) => {
+          if (trail.paws[i].at <= line) node.dataset.on = "true";
+          else delete node.dataset.on;
+        });
+        shown = nodes.filter((node) => node.dataset.on).length;
+      }
       while (shown < nodes.length && trail.paws[shown].at <= line) {
         nodes[shown++].dataset.on = "true";
       }
@@ -213,7 +223,6 @@ export function PawTrail({ children }: { children: ReactNode }) {
       frame ||= requestAnimationFrame(update);
     };
 
-    nodes.forEach((node) => delete node.dataset.on);
     schedule();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);

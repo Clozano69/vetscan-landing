@@ -1,5 +1,6 @@
 "use client";
 
+import { BookingCtaBorder } from "@/components/booking-cta-border";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -76,7 +77,7 @@ export function MobileMenu({ links, cta, openLabel, closeLabel, menuLabel }: Mob
         aria-label={menuLabel}
         inert={!open}
         className={cn(
-          "absolute inset-x-0 top-full border-b border-line bg-canvas shadow-float",
+          "absolute inset-x-0 top-full overflow-x-clip border-b border-line bg-canvas shadow-float",
           "transition-[opacity,transform,visibility] duration-(--duration-base) ease-vet",
           open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0",
         )}
@@ -97,15 +98,17 @@ export function MobileMenu({ links, cta, openLabel, closeLabel, menuLabel }: Mob
           </ul>
           {/* Wrapper con la visibilidad: el display del botón anularía un «hidden» directo */}
           <div className="mt-4 sm:hidden">
-            <Button
-              href={cta.href}
-              onClick={() => setOpen(false)}
-              variant="secondary"
-              size="lg"
-              className="w-full"
-            >
-              {cta.label}
-            </Button>
+            <BookingCtaBorder emphasis="secondary" active={open}>
+              <Button
+                href={cta.href}
+                onClick={() => setOpen(false)}
+                variant="secondary"
+                size="lg"
+                className="w-full"
+              >
+                {cta.label}
+              </Button>
+            </BookingCtaBorder>
           </div>
         </Container>
       </nav>

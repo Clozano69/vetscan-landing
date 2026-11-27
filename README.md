@@ -34,7 +34,8 @@ npm run lint    # ESLint
 src/
 ├─ app/                 rutas (layout, page, icon, opengraph-image, sistema-de-diseno, api/calendar/*)
 ├─ components/
-│  ├─ ui/               Button, Badge, Container, Icon, PulseLine, SectionHeading, WhatsAppFloat, PawPrint, PawEmblem
+│  ├─ vendor/           ElectricBorder y JellyRadio (React Bits)
+│  ├─ ui/               Button, Badge, Container, Icon, PulseLine, SectionHeading, WhatsAppFloat, PawPrint, PawEmblem, BrandWordmark
 │  └─ sections/         navbar, mobile-menu, hero, services, process, coverage, testimonials, arrival, booking, faq, footer
 ├─ data/
 │  ├─ vetscan-data.ts   ÚNICA fuente de contenido: marca, contacto, servicios, precios, cobertura

@@ -1,3 +1,5 @@
+import { BookingCtaBorder } from "@/components/booking-cta-border";
+import { BrandWordmark } from "@/components/ui/brand-wordmark";
 import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -15,10 +17,11 @@ import { whatsappUrl } from "@/lib/contact";
  */
 export function Hero() {
   return (
-    <section id="inicio" aria-labelledby="hero-title" className="bg-pearl py-section-sm lg:py-section">
+    <section id="inicio" aria-labelledby="hero-title" className="overflow-x-clip bg-pearl py-section-sm lg:py-section">
       <Container className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-16">
         {/* Texto */}
         <div className="flex flex-col items-start gap-6">
+          <BrandWordmark className="text-h1" />
           <Badge tone="brand">{valueProposition.eyebrow}</Badge>
           <h1 id="hero-title" className="text-h1">
             {valueProposition.headline}
@@ -28,9 +31,11 @@ export function Hero() {
           </p>
 
           <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-            <Button size="lg" href={whatsappUrl(valueProposition.primaryCta.whatsappMessage)}>
-              {valueProposition.primaryCta.label}
-            </Button>
+            <BookingCtaBorder>
+              <Button size="lg" href={whatsappUrl(valueProposition.primaryCta.whatsappMessage)}>
+                {valueProposition.primaryCta.label}
+              </Button>
+            </BookingCtaBorder>
             <Button size="lg" variant="secondary" href={valueProposition.secondaryCta.href}>
               {valueProposition.secondaryCta.label}
             </Button>

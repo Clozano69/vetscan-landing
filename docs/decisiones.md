@@ -178,3 +178,12 @@ CLS = 0 en todas. LCP **observado** 353 ms (sin throttling); el LCP de 2.8–3.1
 - **Huella:** trazada a SVG desde `Huella.jpeg` (raíz del proyecto), dedos en `action` y almohadilla en `brand`.
 - **Pendiente antes de publicar:** confirmar el origen y la licencia de `Huella.jpeg`; no consta que Vetscan tenga derechos sobre ese arte.
 - **Revertir:** quitar `<PawTrail>` y `<Arrival />` de `app/page.tsx`.
+
+## D21 · Marca «Vet [huella] Scan», borde eléctrico en CTA de agenda y filtro de servicios
+- **Fecha:** 2026-11-27. Solo interfaz: API de calendario, conexión con Google y envío de reservas sin cambios.
+- **Marca:** `ui/brand-wordmark.tsx` en la barra y en el hero. La huella se define una sola vez (`PawEmblemSprite` en el layout).
+- **Componentes de terceros:** `ElectricBorder` y `JellyRadio` de React Bits en `components/vendor/` (MIT + Commons Clause: se pueden usar en el sitio, no revender los componentes). Dependencia nueva: `motion`.
+- **Borde eléctrico** (`booking-cta-border.tsx`): hero, barra, menú móvil, cada servicio, «Continuar», «Confirmar» y «Agendar por WhatsApp». WebGL2 solo con el botón en pantalla; estático con `prefers-reduced-motion` o sin WebGL2. Colores en `tokens/brand-colors.ts`.
+- **Filtro** (`service-filter.tsx`): Todos / Diagnóstico / Cuidado; grupos en `servicesSection.filters`. Las cinco tarjetas siguen en el HTML.
+- **Excepción a D12/D14:** el borde en varios botones reparte la atención que antes tenía un solo CTA primario (pedido explícito). La animación es continua y no tiene control de pausa (revisar antes de publicar, WCAG 2.2.2).
+- **Revertir:** quitar `<BookingCtaBorder>`, `<ServiceFilter>` y `<BrandWordmark>`.
