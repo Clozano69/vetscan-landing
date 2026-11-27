@@ -372,7 +372,7 @@ export const testimonialsSection: SectionIntro & { exampleNotice: string } = {
   eyebrow: "Lo que dicen los tutores",
   title: "Familias de Bogotá y la Sabana que ya viven la diferencia",
   description:
-    "Casos reales de atención en casa: desde gatos nerviosos hasta perros mayores que ya no disfrutan del carro.",
+    "Atención en casa pensada para cada mascota: desde gatos nerviosos hasta perros mayores que ya no disfrutan del carro.",
   exampleNotice:
     "Testimonios de ejemplo para maquetar. Se reemplazan por reseñas reales antes de publicar.",
 };
