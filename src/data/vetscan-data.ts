@@ -419,6 +419,16 @@ export const testimonials: Testimonial[] = [
   },
 ];
 
+/* ───────────────────────── Llegada del recorrido de huellas (antes de agendar) ───────────────────────── */
+
+export const arrivalSection: SectionIntro & { emblemLabel: string } = {
+  id: "cuidado-en-casa",
+  eyebrow: "Cuidado en casa",
+  title: "Perros y gatos, atendidos donde se sienten seguros",
+  description: "El camino termina en tu hogar: elige el día y la hora de la visita.",
+  emblemLabel: "Huella con las siluetas de un perro y un gato",
+};
+
 /* ───────────────────────── Agendamiento (sección; la lógica vive en booking-config.ts) ───────────────────────── */
 
 export const bookingSection: BookingSection = {

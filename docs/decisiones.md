@@ -169,3 +169,12 @@ CLS = 0 en todas. LCP **observado** 353 ms (sin throttling); el LCP de 2.8–3.1
   4. Analítica: ID de GA4 del cliente, conectar `lib/analytics.ts` y añadir banner de consentimiento (ver D18).
   5. Calendario del cliente: cambiar `GOOGLE_CALENDAR_ID` y compartirlo con la cuenta de servicio.
   6. Dominio `vetscan.com.co` en Vercel, `SITE_INDEXABLE=true` en Production y redespliegue; verificar en Search Console y enviar el sitemap.
+
+## D20 · Recorrido de huellas y huella de llegada
+- **Fecha:** 2026-11-27. Mejora visual de la demo; no cambia el agendamiento ni la pausa de la Fase 6 (D19).
+- **Archivos:** `components/paw-trail.tsx` (recorrido), `components/ui/paw-print.tsx` (pisadas de perro y gato), `components/ui/paw-emblem.tsx` (huella vectorizada) y `components/sections/arrival.tsx` (texto en `arrivalSection`).
+- **Orden:** la sección de llegada va entre Testimonios y Agendamiento (puente Deseo → Acción).
+- **Recorrido:** solo desde 80rem de ancho; baja por el margen lateral y cruza únicamente por el padding entre secciones. Debajo de ese ancho se muestran tres pisadas fijas sobre la huella. Con `prefers-reduced-motion` aparece completo y quieto. Sin dependencias nuevas.
+- **Huella:** trazada a SVG desde `Huella.jpeg` (raíz del proyecto), dedos en `action` y almohadilla en `brand`.
+- **Pendiente antes de publicar:** confirmar el origen y la licencia de `Huella.jpeg`; no consta que Vetscan tenga derechos sobre ese arte.
+- **Revertir:** quitar `<PawTrail>` y `<Arrival />` de `app/page.tsx`.
