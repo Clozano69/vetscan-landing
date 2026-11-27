@@ -370,8 +370,20 @@ export const clinicalBenefits: Benefit[] = [
 
 /* ───────────────────────── Prueba social ───────────────────────── */
 
-export const testimonialsSection: SectionIntro & { exampleNotice: string } = {
+export const testimonialsSection: SectionIntro & {
+  exampleNotice: string;
+  /** Textos de los controles de la órbita de comentarios. */
+  orbitLabels: Record<"region" | "previous" | "next" | "pause" | "play" | "goTo", string>;
+} = {
   id: "testimonios",
+  orbitLabels: {
+    region: "Comentarios de tutores",
+    previous: "Comentario anterior",
+    next: "Comentario siguiente",
+    pause: "Pausar el giro",
+    play: "Reanudar el giro",
+    goTo: "Ver comentario {n}",
+  },
   eyebrow: "Lo que dicen los tutores",
   title: "Familias de Bogotá y la Sabana que ya viven la diferencia",
   description:

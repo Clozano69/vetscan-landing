@@ -187,3 +187,10 @@ CLS = 0 en todas. LCP **observado** 353 ms (sin throttling); el LCP de 2.8–3.1
 - **Filtro** (`service-filter.tsx`): Todos / Diagnóstico / Cuidado; grupos en `servicesSection.filters`. Las cinco tarjetas siguen en el HTML.
 - **Excepción a D12/D14:** el borde en varios botones reparte la atención que antes tenía un solo CTA primario (pedido explícito). La animación es continua y no tiene control de pausa (revisar antes de publicar, WCAG 2.2.2).
 - **Revertir:** quitar `<BookingCtaBorder>`, `<ServiceFilter>` y `<BrandWordmark>`.
+
+## D22 · Comentarios en órbita (testimonios)
+- **Fecha:** 2026-11-27. Solo interfaz; agendamiento sin cambios.
+- **Archivo:** `components/testimonials-orbit.tsx`. Adapta el efecto de OrbitImages (React Bits) a tarjetas con texto: componente propio, sin dependencias.
+- **Descartado:** una primera versión con ilustraciones en órbita; se pidió que giraran los comentarios.
+- **Comportamiento:** cada comentario se detiene 6 s al frente (`HOLD_MS`); arrastre, clic, flechas, puntos y pausa. Con `prefers-reduced-motion` queda la cuadrícula.
+- **Corrección:** el borde eléctrico de la barra desbordaba 36 px en 1024 px; la barra ahora recorta en horizontal.

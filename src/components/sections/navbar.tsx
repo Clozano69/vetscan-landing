@@ -14,7 +14,7 @@ import { MobileMenu } from "./mobile-menu";
  */
 export function Navbar() {
   return (
-    <header className="glass sticky top-0 z-50 border-b border-line">
+    <header className="glass sticky top-0 z-50 overflow-x-clip border-b border-line">
       <Container className="flex h-(--header-height) items-center justify-between gap-4">
         <Link href="/" className="press flex min-w-0 items-center gap-2.5 rounded-control">
           {/* alt vacío: la marca adjunta ya nombra el enlace */}

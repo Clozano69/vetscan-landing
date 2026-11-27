@@ -1,3 +1,4 @@
+import { TestimonialsOrbit } from "@/components/testimonials-orbit";
 import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/ui/icon";
@@ -21,7 +22,7 @@ export function Testimonials() {
     <section
       id={testimonialsSection.id}
       aria-labelledby="testimonials-title"
-      className="bg-pearl py-section"
+      className="overflow-x-clip bg-pearl py-section"
     >
       <Container className="flex flex-col gap-12">
         <SectionHeading
@@ -31,47 +32,46 @@ export function Testimonials() {
           description={testimonialsSection.description}
         />
 
-        <ul className="grid grid-cols-1 gap-bento md:grid-cols-2 lg:grid-cols-3">
-          {testimonials.map((t) => {
+        <TestimonialsOrbit
+          labels={testimonialsSection.orbitLabels}
+          items={testimonials.map((t) => {
             const service = services.find((s) => s.id === t.serviceId);
             return (
-              <li key={t.id} className="min-w-0 md:max-lg:last:col-span-2">
-                <figure className="bento flex h-full flex-col gap-5 p-6 md:p-7">
-                  <div className="flex items-start justify-between gap-3">
-                    <span className="flex size-10 items-center justify-center rounded-full bg-action-soft text-action">
-                      <Icon name="quote" size={20} />
-                    </span>
-                    {t.status !== "confirmed" && <Badge tone="urgency">Ejemplo</Badge>}
-                  </div>
+              <figure key={t.id} className="bento flex h-full flex-col gap-5 p-6 md:p-7">
+                <div className="flex items-start justify-between gap-3">
+                  <span className="flex size-10 items-center justify-center rounded-full bg-action-soft text-action">
+                    <Icon name="quote" size={20} />
+                  </span>
+                  {t.status !== "confirmed" && <Badge tone="urgency">Ejemplo</Badge>}
+                </div>
 
-                  <blockquote className="flex-1 text-body text-ink">
-                    «{t.quote}»
-                  </blockquote>
+                <blockquote className="flex-1 text-body text-ink">
+                  «{t.quote}»
+                </blockquote>
 
-                  <figcaption className="flex items-center gap-3 border-t border-line pt-4">
-                    <span
-                      aria-hidden="true"
-                      className="flex size-11 shrink-0 items-center justify-center rounded-full bg-brand font-display text-small font-bold text-ink-inverse"
-                    >
-                      {initials(t.author)}
+                <figcaption className="flex items-center gap-3 border-t border-line pt-4">
+                  <span
+                    aria-hidden="true"
+                    className="flex size-11 shrink-0 items-center justify-center rounded-full bg-brand font-display text-small font-bold text-ink-inverse"
+                  >
+                    {initials(t.author)}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block truncate font-display font-bold">{t.author}</span>
+                    <span className="block text-small text-ink-subtle">
+                      {t.petType === "gato" ? "Gato" : "Perro"} {t.petName} · {t.zone}
                     </span>
-                    <span className="min-w-0">
-                      <span className="block truncate font-display font-bold">{t.author}</span>
-                      <span className="block text-small text-ink-subtle">
-                        {t.petType === "gato" ? "Gato" : "Perro"} {t.petName} · {t.zone}
+                    {service && (
+                      <span className="block truncate text-caption text-action">
+                        {service.name}
                       </span>
-                      {service && (
-                        <span className="block truncate text-caption text-action">
-                          {service.name}
-                        </span>
-                      )}
-                    </span>
-                  </figcaption>
-                </figure>
-              </li>
+                    )}
+                  </span>
+                </figcaption>
+              </figure>
             );
           })}
-        </ul>
+        />
 
         {hasPlaceholders && (
           <p className="mx-auto max-w-prose-vet text-center text-small text-ink-subtle">
