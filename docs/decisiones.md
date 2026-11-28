@@ -210,3 +210,9 @@ CLS = 0 en todas. LCP **observado** 353 ms (sin throttling); el LCP de 2.8–3.1
 - El bloque «Beneficios clínicos de atender en casa» se retiró y se restauró el mismo día, antes de publicar.
 - Con `prefers-reduced-motion` queda quieto; sin WebGL2 no se dibuja.
 - Se probó `Ferrofluid` como reemplazo y se descartó: en modo claro casi no se percibía.
+
+## D25 · Fotos en las tarjetas de servicios
+- **Fecha:** 2026-11-27. Solo interfaz; agendamiento sin cambios.
+- **Origen:** los tres PNG de la raíz. Copias optimizadas en `public/services/` (ecografía, consulta y vacunación); la ruta y el texto alternativo están en `services[].image`.
+- **Ubicación:** a sangre en la parte superior, sin texto encima. Laboratorio y procedimientos no tienen foto.
+- Se muestra «Imágenes ilustrativas». **Pendiente:** confirmar origen y derechos (parecen generadas) o reemplazar por fotos reales.

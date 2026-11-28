@@ -87,6 +87,8 @@ export interface Service {
   /** Párrafo para detalle. */
   description: string;
   icon: IconKey;
+  /** Foto de la tarjeta (ruta dentro de `public/`). */
+  image?: { src: string; alt: string };
   includes: string[];
   duration: OrTodo<string>;
   price: PriceInfo;
@@ -229,6 +231,8 @@ export interface LegalPage {
 export interface ServicesSection extends SectionIntro {
   ctaLabel: string;
   exampleNotice: string;
+  /** Aviso de que las fotos no son del equipo ni de pacientes reales. */
+  imageNotice: string;
   filterLabel: string;
   filters: ServiceFilterOption[];
   filterStatus: string;

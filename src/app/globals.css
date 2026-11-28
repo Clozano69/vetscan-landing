@@ -197,6 +197,11 @@
   }
 }
 
+/* Con filtro, cada tarjeta toma su alto natural: las que no tienen foto no se estiran en blanco. */
+[data-service-grid][data-filtered] {
+  align-items: start;
+}
+
 /* Con filtro activo las celdas pierden sus tamaños de bento (gana a las utilidades). */
 [data-service-grid][data-filtered] > li {
   grid-column: auto;

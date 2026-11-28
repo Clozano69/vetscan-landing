@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { BookingCtaBorder } from "@/components/booking-cta-border";
 import { ServiceFilter } from "@/components/service-filter";
 import { Button } from "@/components/ui/button";
@@ -66,6 +67,30 @@ export function Services() {
                       : "bento-soft p-6 md:p-7",
                   )}
                 >
+                  {/* Foto a sangre en la parte superior: ningún texto queda encima. */}
+                  {service.image && (
+                    <div
+                      className={cn(
+                        "relative shrink-0 overflow-hidden",
+                        featured
+                          ? "-mx-7 -mt-7 aspect-3/2 rounded-t-bento-lg sm:-mx-9 sm:-mt-9 sm:aspect-video lg:-mx-10 lg:-mt-10 lg:aspect-auto lg:min-h-72 lg:flex-1"
+                          : "-mx-6 -mt-6 aspect-video rounded-t-[calc(var(--radius-bento)-1px)] md:-mx-7 md:-mt-7",
+                      )}
+                    >
+                      <Image
+                        src={service.image.src}
+                        alt={service.image.alt}
+                        fill
+                        sizes={
+                          featured
+                            ? "(min-width: 1024px) 760px, 100vw"
+                            : "(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw"
+                        }
+                        className={cn("object-cover", !featured && "object-[50%_25%]")}
+                      />
+                    </div>
+                  )}
+
                   <span
                     className={cn(
                       "flex size-12 items-center justify-center rounded-card",
@@ -95,8 +120,9 @@ export function Services() {
                     </ul>
                   )}
 
+                  {/* Con foto, ella ocupa el alto sobrante; sin foto, lo ocupa la línea de pulso. */}
                   {featured && (
-                    <div className="hidden flex-1 items-center py-4 lg:flex">
+                    <div className={cn("hidden items-center lg:flex", !service.image && "flex-1 py-4")}>
                       <PulseLine className="w-full text-contrast-line" />
                     </div>
                   )}
@@ -148,11 +174,10 @@ export function Services() {
         </ul>
         </ServiceFilter>
 
-        {hasPlaceholders && (
-          <p className="mx-auto max-w-prose-vet text-center text-small text-ink-subtle">
-            {servicesSection.exampleNotice}
-          </p>
-        )}
+        <p className="mx-auto max-w-prose-vet text-center text-small text-ink-subtle">
+          {hasPlaceholders && <>{servicesSection.exampleNotice} </>}
+          {servicesSection.imageNotice}
+        </p>
       </Container>
     </section>
   );

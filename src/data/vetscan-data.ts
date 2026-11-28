@@ -150,6 +150,7 @@ export const trustItems: TrustItem[] = [
 export const services: Service[] = [
   {
     id: "consulta",
+    image: { src: "/services/consulta.jpg", alt: "Veterinaria auscultando a un golden retriever en una sala" },
     name: "Consulta veterinaria a domicilio",
     summary: "Examen clínico completo de tu mascota, en tu casa.",
     description:
@@ -168,6 +169,7 @@ export const services: Service[] = [
   },
   {
     id: "ecografia-abdominal",
+    image: { src: "/services/ecografia-abdominal.jpg", alt: "Veterinaria haciendo una ecografía abdominal a un golden retriever" },
     name: "Ecografía abdominal",
     summary: "Ecografía portátil para evaluar los órganos del abdomen.",
     description:
@@ -186,6 +188,7 @@ export const services: Service[] = [
   },
   {
     id: "vacunacion",
+    image: { src: "/services/vacunacion.jpg", alt: "Veterinaria vacunando a un cachorro golden retriever en casa" },
     name: "Vacunación",
     summary: "Esquema de vacunación y desparasitación en casa.",
     description:
@@ -603,6 +606,7 @@ export const servicesSection: ServicesSection = {
   description:
     "Atención veterinaria profesional a domicilio: desde la consulta general hasta la ecografía con equipo portátil.",
   ctaLabel: "Agendar este servicio",
+  imageNotice: "Imágenes ilustrativas.",
   filterLabel: "Filtrar servicios por tipo",
   // `serviceIds: null` = todos.
   filters: [
