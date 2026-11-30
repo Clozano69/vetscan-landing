@@ -72,7 +72,7 @@ export const bookingCopy = {
     unconfirmed:
       "No encontramos «{zone}» en nuestra lista de cobertura. Puedes continuar y verificaremos tu zona, o consultarla por WhatsApp.",
     whatsappLabel: "Consultar mi zona por WhatsApp",
-    whatsappMessage: "Hola Vetscan, quiero confirmar si atienden en mi zona: {zone}.",
+    whatsappMessage: "Hola Vetscan, quiero agendar una visita a domicilio y confirmar si atienden en mi zona: {zone}.",
   },
 
   schedule: {
@@ -182,7 +182,7 @@ export const bookingCopy = {
     booking:
       "No pudimos registrar tu cita en este momento. Inténtalo de nuevo o escríbenos por WhatsApp.",
     whatsappLabel: "Escribir por WhatsApp",
-    whatsappMessage: "Hola Vetscan, tuve un problema al agendar en línea.",
+    whatsappMessage: "Hola Vetscan, quiero agendar una cita a domicilio. Tuve un problema al agendar en línea.",
     slotTaken: "Ese horario acaba de ocuparse. Por favor elige otro.",
     slotTakenAction: "Elegir otro horario",
     rateLimited: "Hiciste varios intentos seguidos. Espera unos minutos o escríbenos por WhatsApp.",

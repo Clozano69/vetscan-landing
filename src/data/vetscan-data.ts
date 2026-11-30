@@ -205,6 +205,7 @@ export const services: Service[] = [
   },
   {
     id: "laboratorio",
+    image: { src: "/services/pruebas-laboratorio.jpg", alt: "Mano con guante colocando un tubo de muestra de sangre en una centrífuga" },
     name: "Laboratorio",
     summary: "Toma de muestras en casa para exámenes de laboratorio.",
     description:
@@ -218,10 +219,11 @@ export const services: Service[] = [
     duration: TODO_CLIENTE,
     price: { amount: null, status: "todo", kind: "variable", unit: "según el examen" },
     whatsappMessage:
-      "Hola Vetscan, quiero información sobre exámenes de laboratorio a domicilio.",
+      "Hola Vetscan, quiero agendar una toma de muestras a domicilio para exámenes de laboratorio.",
   },
   {
     id: "procedimientos-basicos",
+    image: { src: "/services/procedimientos-basicos.jpg", alt: "Veterinaria revisando el oído de un golden retriever en la sala de una casa" },
     name: "Procedimientos básicos",
     summary: "Curaciones y procedimientos sencillos sin salir de casa.",
     description:
@@ -235,7 +237,7 @@ export const services: Service[] = [
     duration: TODO_CLIENTE,
     price: { amount: 60_000, status: "example", kind: "from", unit: "según el procedimiento" },
     whatsappMessage:
-      "Hola Vetscan, quiero consultar por un procedimiento básico a domicilio.",
+      "Hola Vetscan, quiero agendar un procedimiento básico a domicilio.",
   },
 ];
 
@@ -473,7 +475,7 @@ export const faqSection: SectionIntro & { footerPrompt: string; footerCtaLabel: 
     "Lo que más nos preguntan los tutores antes de agendar. Si tu duda no está aquí, escríbenos.",
   footerPrompt: "¿Tienes otra pregunta?",
   footerCtaLabel: "Escríbenos por WhatsApp",
-  footerWhatsappMessage: "Hola Vetscan, tengo una duda antes de agendar.",
+  footerWhatsappMessage: "Hola Vetscan, quiero agendar una visita a domicilio y antes tengo una duda.",
 };
 
 export const faqs: FaqItem[] = [
@@ -537,9 +539,9 @@ export const footerContent: FooterContent = {
 
 export const whatsappMessages = {
   /** Contacto general (footer). */
-  general: "Hola Vetscan, quiero más información.",
+  general: "Hola Vetscan, quiero agendar una visita veterinaria a domicilio y recibir información.",
   /** Botón flotante: dudas rápidas. */
-  quickQuestion: "Hola Vetscan, tengo una duda.",
+  quickQuestion: "Hola Vetscan, quiero agendar una cita veterinaria a domicilio y consultar disponibilidad.",
 };
 
 /** Páginas legales (contenido pendiente de redacción/revisión legal por el cliente). */
@@ -629,7 +631,7 @@ export const coverageSection: CoverageSection = {
   ctaPrompt: "¿No ves tu barrio o municipio?",
   ctaLabel: "Consultar mi zona",
   ctaWhatsappMessage:
-    "Hola Vetscan, quiero confirmar si atienden en mi zona. Mi barrio/municipio es: ",
+    "Hola Vetscan, quiero agendar una visita a domicilio y confirmar si atienden en mi zona. Mi barrio/municipio es: ",
   exampleNotice:
     "Zonas de ejemplo para maquetar. Se reemplazan por la cobertura real antes de publicar.",
 };

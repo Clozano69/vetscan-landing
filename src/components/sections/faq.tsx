@@ -1,3 +1,4 @@
+import { BookingCtaBorder } from "@/components/booking-cta-border";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { WhatsAppIcon } from "@/components/ui/icon";
@@ -25,7 +26,7 @@ export function Faq() {
     <section
       id={faqSection.id}
       aria-labelledby="faq-title"
-      className="bg-pearl py-section"
+      className="overflow-x-clip bg-pearl py-section"
     >
       <Container className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
         <div className="flex flex-col gap-6 lg:sticky lg:top-24 lg:self-start">
@@ -38,14 +39,16 @@ export function Faq() {
           />
           <div className="flex flex-col items-start gap-3">
             <p className="font-display font-bold">{faqSection.footerPrompt}</p>
-            <Button
-              variant="secondary"
-              href={whatsappUrl(faqSection.footerWhatsappMessage)}
-              className="w-full sm:w-auto"
-            >
-              <WhatsAppIcon size={18} className="text-whatsapp" />
-              {faqSection.footerCtaLabel}
-            </Button>
+            <BookingCtaBorder emphasis="secondary" className="w-full sm:w-auto">
+              <Button
+                variant="secondary"
+                href={whatsappUrl(faqSection.footerWhatsappMessage)}
+                className="w-full sm:w-auto"
+              >
+                <WhatsAppIcon size={18} className="text-whatsapp" />
+                {faqSection.footerCtaLabel}
+              </Button>
+            </BookingCtaBorder>
           </div>
         </div>
 

@@ -1,0 +1,39 @@
+/* Sin tamaño ni alineación propios: cada tarjeta conserva los de sus clases. */
+.pixel-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  height: auto;
+}
+
+/* Detrás del contenido: los píxeles nunca quedan encima del texto ni del botón. */
+.pixel-card__canvas {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.pixel-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 32px -8px var(--pixel-glow);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-slow) var(--ease-vet);
+}
+
+@media (hover: hover) {
+  .pixel-card[data-trigger="hover"]:hover::after {
+    opacity: 0.45;
+  }
+}
+
+.pixel-card[data-trigger="focus"]:focus-within::after {
+  opacity: 0.45;
+}

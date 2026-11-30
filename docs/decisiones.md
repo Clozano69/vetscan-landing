@@ -216,3 +216,59 @@ CLS = 0 en todas. LCP **observado** 353 ms (sin throttling); el LCP de 2.8–3.1
 - **Origen:** los tres PNG de la raíz. Copias optimizadas en `public/services/` (ecografía, consulta y vacunación); la ruta y el texto alternativo están en `services[].image`.
 - **Ubicación:** a sangre en la parte superior, sin texto encima. Laboratorio y procedimientos no tienen foto.
 - Se muestra «Imágenes ilustrativas». **Pendiente:** confirmar origen y derechos (parecen generadas) o reemplazar por fotos reales.
+
+## D26 · Fotos en Laboratorio y Procedimientos básicos
+- **Fecha:** 2026-11-30. Solo interfaz; agendamiento sin cambios. Completa D25: las cinco tarjetas tienen foto.
+- Copias optimizadas en `public/services/` (1440 px de ancho, proporción original).
+- En escritorio, la última tarjeta ocupa dos columnas y su foto usa 32:9 para igualar el alto de la vecina.
+- **Pendiente:** confirmar origen y derechos de las imágenes (parecen generadas).
+
+## D27 · Resplandor de borde en Preguntas frecuentes
+- **Fecha:** 2026-11-30. Solo interfaz; agendamiento sin cambios.
+- **Archivos:** `components/ui/BorderGlow.{tsx,css}`, usado en `sections/faq-accordion.tsx`. Componente propio (inspirado en BorderGlow de React Bits, sin copiar su código ni añadir dependencias).
+- Colores de `tokens/brand-colors.ts`. Sigue al cursor cerca del borde; en táctil no se activa.
+- **Revertir:** devolver la clase `bento overflow-hidden` al contenedor del acordeón.
+
+## D28 · Borde tipo boceto en los enlaces de navegación
+- **Fecha:** 2026-11-30. Solo interfaz; agendamiento sin cambios.
+- Clase `.btn-sketch-wobble` en `app/globals.css`, con tokens de marca. Aplicada en `navbar.tsx` y `mobile-menu.tsx`.
+- **Revertir:** devolver las clases anteriores de los enlaces y borrar la regla.
+
+## D29 · Sombra en las tarjetas de servicios
+- **Fecha:** 2026-11-30. Solo interfaz; agendamiento sin cambios.
+- Tokens `--shadow-service` y `--shadow-service-hover` en `tokens/theme.css`; regla en `app/globals.css`. Al pasar el cursor la tarjeta sube 3 px (no con «reducir movimiento»).
+- **Revertir:** borrar la regla y los dos tokens.
+
+## D30 · Trama de píxeles en Cobertura
+- **Fecha:** 2026-11-30. Solo interfaz; agendamiento sin cambios.
+- **Archivos:** `components/ui/PixelCard.{tsx,css}`, usado en `sections/coverage.tsx`. Componente propio (inspirado en PixelCard de React Bits, sin copiar su código ni añadir dependencias).
+- Colores de `tokens/brand-colors.ts`. Sin animación con «reducir movimiento» ni en táctil.
+- **Revertir:** devolver `<article>` y `<div>` en `coverage.tsx`.
+
+## D31 · Borde eléctrico en los botones de WhatsApp de FAQ y Cobertura
+- **Fecha:** 2026-11-30. Solo interfaz; enlaces y agendamiento sin cambios.
+- «Escríbenos por WhatsApp» y «Consultar mi zona» usan `BookingCtaBorder emphasis="secondary"`, igual que «Agendar por WhatsApp». Amplía la excepción anotada en D21.
+- **Revertir:** quitar `<BookingCtaBorder>` en `faq.tsx` y `coverage.tsx`.
+
+## D32 · Huella con perro y gato sin recorte
+- **Fecha:** 2026-11-30. Solo interfaz; agendamiento sin cambios.
+- El `<use>` de `ui/paw-emblem.tsx` no indicaba posición ni tamaño: el dibujo se desplazaba arriba y a la izquierda y se cortaba. Afectaba a la sección de llegada, el hero y la barra.
+
+## D33 · Íconos destacados en «¿Por qué Vetscan?»
+- **Fecha:** 2026-11-30. Solo interfaz; agendamiento sin cambios.
+- Pasos: fondo violeta con ícono blanco. Beneficios: fondo blanco con ícono violeta y anillo. Crecen al pasar el cursor (no con «reducir movimiento»). Tokens `--shadow-icon*` en `tokens/theme.css`.
+- **Revertir:** devolver las clases anteriores en `sections/process.tsx`.
+
+## D34 · Sombra en el asistente de agendamiento
+- **Fecha:** 2026-11-30. Solo interfaz; pasos, validaciones y envío sin cambios.
+- Token `--shadow-booking` en `tokens/theme.css`, aplicado con `[data-booking-card]`.
+- **Revertir:** borrar la regla, el token y el atributo en `BookingWidget.tsx`.
+
+## D35 · Botón flotante de WhatsApp en violeta de marca
+- **Fecha:** 2026-11-30. Solo color; posición y enlace sin cambios.
+- Reemplaza el verde indicado en D5/D9 (pedido explícito). Violeta `action`, aro blanco y foco visible sobre claro y oscuro. Los demás enlaces a WhatsApp no cambian.
+- **Revertir:** devolver `bg-whatsapp` y `hover:bg-whatsapp-hover` en `ui/whatsapp-float.tsx`.
+- Sombra propia (`--shadow-fab` y `--shadow-fab-hover` en `tokens/theme.css`) para resaltarlo.
+
+## D36 · Mensajes de WhatsApp orientados a agendar
+- **Fecha:** 2026-11-30. Solo textos en `data/vetscan-data.ts` y `data/booking-config.ts`; lógica de agendamiento sin cambios.

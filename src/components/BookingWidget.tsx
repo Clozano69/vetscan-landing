@@ -187,7 +187,7 @@ export function BookingWidget() {
   const failureWhatsapp = whatsappUrl(bookingCopy.errors.whatsappMessage);
 
   return (
-    <div ref={rootRef} className="bento mx-auto w-full max-w-3xl scroll-mt-24 p-5 sm:p-8">
+    <div ref={rootRef} data-booking-card="" className="bento mx-auto w-full max-w-3xl scroll-mt-24 p-5 sm:p-8">
       <Stepper current={step} />
 
       <p className="eyebrow mt-6 text-action">

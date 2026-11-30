@@ -1,0 +1,92 @@
+.border-glow {
+  --bg-strength: 0;
+  --bg-angle: 0deg;
+  position: relative;
+  isolation: isolate;
+  background: var(--bg-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--bg-radius);
+  box-shadow: var(--shadow-bento);
+}
+
+.border-glow__content {
+  overflow: hidden;
+  border-radius: calc(var(--bg-radius) - 1px);
+}
+
+.border-glow__halo,
+.border-glow__fill,
+.border-glow__edge {
+  position: absolute;
+  pointer-events: none;
+  opacity: var(--bg-strength);
+  transition: opacity var(--duration-slow) var(--ease-vet);
+  /* Solo se ve el arco que mira hacia el cursor. */
+  --bg-cone: conic-gradient(
+    from var(--bg-angle),
+    #000,
+    transparent var(--bg-spread),
+    transparent calc(100% - var(--bg-spread)),
+    #000
+  );
+  -webkit-mask-image: var(--bg-cone);
+  mask-image: var(--bg-cone);
+}
+
+.border-glow__halo > span,
+.border-glow__fill > span,
+.border-glow__edge > span {
+  position: absolute;
+  border-radius: var(--bg-radius);
+}
+
+/* Halo exterior: la capa es más grande que la tarjeta para que la máscara no lo recorte. */
+.border-glow__halo {
+  inset: calc(-2 * var(--bg-glow-radius));
+  z-index: -1;
+}
+
+.border-glow__halo > span {
+  inset: calc(2 * var(--bg-glow-radius));
+  box-shadow: 0 0 var(--bg-glow-radius) var(--bg-glow-color);
+  opacity: var(--bg-glow-intensity);
+}
+
+/* Tinte interior: va debajo del contenido, así no baja el contraste del texto por encima. */
+.border-glow__fill {
+  inset: 0;
+  z-index: -1;
+}
+
+.border-glow__fill > span,
+.border-glow__edge > span {
+  inset: 0;
+  background:
+    radial-gradient(at 15% 10%, var(--bg-color-1), transparent 60%),
+    radial-gradient(at 85% 20%, var(--bg-color-2), transparent 60%),
+    radial-gradient(at 50% 100%, var(--bg-color-3), transparent 65%),
+    var(--bg-color-2);
+}
+
+.border-glow__fill > span {
+  opacity: var(--bg-fill-opacity);
+  -webkit-mask-image: radial-gradient(closest-side, transparent 55%, #000);
+  mask-image: radial-gradient(closest-side, transparent 55%, #000);
+}
+
+/* Borde de 1.5 px: se recorta el interior del degradado. */
+.border-glow__edge {
+  inset: -1px;
+  z-index: 1;
+}
+
+.border-glow__edge > span {
+  padding: 1.5px;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}

@@ -43,6 +43,8 @@ export function Services() {
         <ul data-service-grid="" className="grid grid-cols-1 gap-bento md:grid-cols-2 lg:grid-cols-3">
           {ordered.map((service) => {
             const featured = !!service.featured;
+            // La última celda ocupa dos columnas en escritorio (lg:last:col-span-2).
+            const wide = service === ordered[ordered.length - 1];
             const price = describePrice(service.price);
             const priceNote =
               service.price.amount !== null && price.isPlaceholder
@@ -70,6 +72,7 @@ export function Services() {
                   {/* Foto a sangre en la parte superior: ningún texto queda encima. */}
                   {service.image && (
                     <div
+                      data-service-photo=""
                       className={cn(
                         "relative shrink-0 overflow-hidden",
                         featured
@@ -84,7 +87,7 @@ export function Services() {
                         sizes={
                           featured
                             ? "(min-width: 1024px) 760px, 100vw"
-                            : "(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw"
+                            : `(min-width: 1024px) ${wide ? 760 : 380}px, (min-width: 768px) 50vw, 100vw`
                         }
                         className={cn("object-cover", !featured && "object-[50%_25%]")}
                       />
