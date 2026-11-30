@@ -279,3 +279,11 @@ CLS = 0 en todas. LCP **observado** 353 ms (sin throttling); el LCP de 2.8–3.1
 - WhatsApp queda para dudas y ayuda. La pantalla de confirmación no cambia.
 - Se retiró `services[].whatsappMessage`. Pasos, validaciones, API y Google Calendar sin cambios.
 - `components/booking-anchor-scroll.tsx`: los enlaces a `#agendar` desplazan aunque la dirección ya tenga ese ancla.
+
+## D38 · Video de fondo en el hero
+- **Fecha:** 2026-11-30. Solo interfaz; agendamiento sin cambios.
+- `public/videos/veterinaria.mp4` (720×1280, 13 s, 3,3 MB, sin recomprimir: no había ffmpeg) y `components/hero-video.tsx`.
+- Capa clara de marca sobre el video. Quieto con «reducir movimiento».
+- **Pendiente:** confirmar derechos del video; versión horizontal para escritorio; control de pausa (WCAG 2.2.2).
+- **Revertir:** quitar `<HeroVideo />` y devolver las clases de la sección en `hero.tsx`.
+- **Ajuste (2026-11-30):** se retiró el medallón del logo con su línea de pulso (reemplaza la «pieza firma» del hero). En escritorio el video va en una columna a la derecha para no ampliarlo.
