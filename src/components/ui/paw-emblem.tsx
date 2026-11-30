@@ -1,7 +1,9 @@
 import { cn } from "@/lib/cn";
 
 const SYMBOL_ID = "huella-vetscan";
-const VIEW_BOX = "32 32 673 688";
+/** Encuadre del dibujo (ocupa x 38–699, y 37–714) con un margen para que no toque los bordes. */
+const BOX = { x: 20, y: 20, width: 697, height: 712 };
+const VIEW_BOX = `${BOX.x} ${BOX.y} ${BOX.width} ${BOX.height}`;
 
 /**
  * Definición única de la huella con perro y gato, vectorizada desde `Huella.jpeg`.
@@ -40,7 +42,8 @@ export function PawEmblem({ className, label }: { className?: string; label?: st
       aria-hidden={label ? undefined : true}
       className={cn("h-auto", className)}
     >
-      <use href={`#${SYMBOL_ID}`} />
+      {/* Misma posición y tamaño que el viewBox: sin ellos el dibujo se desplaza y se recorta. */}
+      <use href={`#${SYMBOL_ID}`} {...BOX} />
     </svg>
   );
 }
