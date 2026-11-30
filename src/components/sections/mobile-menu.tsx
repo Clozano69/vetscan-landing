@@ -83,13 +83,13 @@ export function MobileMenu({ links, cta, openLabel, closeLabel, menuLabel }: Mob
         )}
       >
         <Container className="py-4">
-          <ul className="flex flex-col">
+          <ul className="flex flex-col items-start gap-2">
             {links.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="flex min-h-12 items-center rounded-control px-3 font-display text-lead font-semibold text-ink hover:bg-pearl"
+                  className="btn-sketch-wobble min-h-11 px-4 font-display text-body font-semibold"
                 >
                   {link.label}
                 </Link>

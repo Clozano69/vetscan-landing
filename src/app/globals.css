@@ -220,6 +220,83 @@
   }
 }
 
+/* La última celda ocupa dos columnas: su foto es más panorámica para quedar a la par de la vecina. */
+@media (min-width: 64rem) {
+  [data-service-grid]:not([data-filtered]) > li:last-child [data-service-photo] {
+    aspect-ratio: 32 / 9;
+  }
+}
+
+/* Enlaces de navegación con borde orgánico tipo boceto. */
+.btn-sketch-wobble {
+  /* Radios pequeños a propósito: si no caben en 40 px de alto, el navegador los reduce y se ve recto. */
+  --sketch-rest: 48px 8px 40px 10px / 10px 30px 8px 30px;
+  --sketch-active: 10px 40px 8px 48px / 30px 10px 30px 8px;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  color: var(--color-brand);
+  background: var(--color-canvas);
+  border: 1.5px solid var(--color-action-line);
+  border-radius: var(--sketch-rest);
+  transition:
+    border-radius var(--duration-slow) var(--ease-vet),
+    transform var(--duration-base) var(--ease-vet),
+    background-color var(--duration-base) var(--ease-vet),
+    border-color var(--duration-base) var(--ease-vet);
+}
+
+@media (hover: hover) {
+  .btn-sketch-wobble:hover {
+    background: var(--color-action-soft);
+    border-color: var(--color-action);
+    border-radius: var(--sketch-active);
+    transform: rotate(-1.5deg);
+  }
+}
+
+.btn-sketch-wobble:focus-visible {
+  border-color: var(--color-action);
+  border-radius: var(--sketch-active);
+}
+
+.btn-sketch-wobble:active {
+  transform: rotate(1deg) scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-sketch-wobble:hover,
+  .btn-sketch-wobble:active {
+    transform: none;
+  }
+}
+
+/* Sombra de las tarjetas de servicios, con un realce al pasar el cursor. */
+[data-service] > article {
+  box-shadow: var(--shadow-service);
+  transition:
+    box-shadow var(--duration-base) var(--ease-vet),
+    transform var(--duration-base) var(--ease-vet);
+}
+
+@media (hover: hover) {
+  [data-service] > article:hover {
+    box-shadow: var(--shadow-service-hover);
+    transform: translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-service] > article:hover {
+    transform: none;
+  }
+}
+
+/* Sombra del asistente de agendamiento (gana a la de `bento`). */
+[data-booking-card] {
+  box-shadow: var(--shadow-booking);
+}
+
 /* ───────── Accesibilidad de movimiento ───────── */
 @media (prefers-reduced-motion: reduce) {
   *,

@@ -65,11 +65,11 @@ export function Process() {
             {processSteps.map((step, index) => (
               <li
                 key={step.id}
-                className="bento-interactive relative flex min-w-0 flex-col gap-4 p-6 md:p-7 md:max-lg:last:col-span-2"
+                className="group bento-interactive relative flex min-w-0 flex-col gap-4 p-6 md:p-7 md:max-lg:last:col-span-2"
               >
                 <div className="flex items-center justify-between">
-                  <span className="flex size-12 items-center justify-center rounded-card bg-action-soft text-action">
-                    <Icon name={step.icon} size={24} />
+                  <span className="flex size-14 items-center justify-center rounded-card bg-action text-ink-inverse shadow-icon transition-[scale,box-shadow] duration-(--duration-base) ease-vet group-hover:shadow-icon-hover motion-safe:group-hover:scale-110">
+                    <Icon name={step.icon} size={28} strokeWidth={2.1} />
                   </span>
                   <span
                     aria-hidden="true"
@@ -95,9 +95,9 @@ export function Process() {
           </h3>
           <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
             {clinicalBenefits.map((benefit) => (
-              <li key={benefit.id} className="flex min-w-0 gap-4">
-                <span className="flex size-11 shrink-0 items-center justify-center rounded-card bg-contrast-soft text-contrast-ink">
-                  <Icon name={benefit.icon} size={22} />
+              <li key={benefit.id} className="group flex min-w-0 gap-4">
+                <span className="flex size-12 shrink-0 items-center justify-center rounded-card bg-canvas text-action shadow-icon-contrast transition-[scale,box-shadow] duration-(--duration-base) ease-vet group-hover:shadow-icon-contrast-hover motion-safe:group-hover:scale-110">
+                  <Icon name={benefit.icon} size={26} strokeWidth={2.1} />
                 </span>
                 <div className="min-w-0">
                   <h4 className="font-display text-lead font-bold text-contrast-ink">

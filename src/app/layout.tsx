@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Figtree, Plus_Jakarta_Sans } from "next/font/google";
 import { SiteFooter } from "@/components/sections/footer";
 import { Navbar } from "@/components/sections/navbar";
+import { BookingAnchorScroll } from "@/components/booking-anchor-scroll";
 import { PawEmblemSprite } from "@/components/ui/paw-emblem";
 import { WhatsAppFloat } from "@/components/ui/whatsapp-float";
 import { brand, seo, uiText } from "@/data/vetscan-data";
@@ -64,6 +65,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <SiteFooter />
         <WhatsAppFloat />
+        <BookingAnchorScroll />
       </body>
     </html>
   );

@@ -93,8 +93,6 @@ export interface Service {
   duration: OrTodo<string>;
   price: PriceInfo;
   featured?: boolean;
-  /** Mensaje prellenado para el canal rápido (WhatsApp). */
-  whatsappMessage: string;
 }
 
 export type CoverageArea = "bogota" | "sabana";
@@ -133,7 +131,7 @@ export interface ValueProposition {
   eyebrow: string;
   headline: string;
   subheadline: string;
-  primaryCta: { label: string; whatsappMessage: string };
+  primaryCta: { label: string; href: string };
   secondaryCta: { label: string; href: string };
   pillars: ValuePillar[];
 }

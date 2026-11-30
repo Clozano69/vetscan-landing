@@ -31,12 +31,12 @@ export function Navbar() {
         </Link>
 
         <nav aria-label={uiText.menuLabel} className="hidden lg:block">
-          <ul className="flex items-center gap-1">
+          <ul className="flex items-center gap-2">
             {navLinks.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="press flex min-h-11 items-center rounded-control px-3 font-display text-small font-semibold text-ink-muted hover:bg-pearl hover:text-brand"
+                  className="btn-sketch-wobble min-h-10 px-3 font-display text-small font-semibold"
                 >
                   {link.label}
                 </Link>

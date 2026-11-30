@@ -1,13 +1,12 @@
 import Image from "next/image";
+import { BookServiceButton } from "@/components/book-service-button";
 import { BookingCtaBorder } from "@/components/booking-cta-border";
 import { ServiceFilter } from "@/components/service-filter";
-import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/ui/icon";
 import { PulseLine } from "@/components/ui/pulse-line";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { servicesSection, services, uiText } from "@/data/vetscan-data";
-import { whatsappUrl } from "@/lib/contact";
 import { describePrice } from "@/lib/format";
 import { cn } from "@/lib/cn";
 
@@ -43,6 +42,8 @@ export function Services() {
         <ul data-service-grid="" className="grid grid-cols-1 gap-bento md:grid-cols-2 lg:grid-cols-3">
           {ordered.map((service) => {
             const featured = !!service.featured;
+            // La última celda ocupa dos columnas en escritorio (lg:last:col-span-2).
+            const wide = service === ordered[ordered.length - 1];
             const price = describePrice(service.price);
             const priceNote =
               service.price.amount !== null && price.isPlaceholder
@@ -70,6 +71,7 @@ export function Services() {
                   {/* Foto a sangre en la parte superior: ningún texto queda encima. */}
                   {service.image && (
                     <div
+                      data-service-photo=""
                       className={cn(
                         "relative shrink-0 overflow-hidden",
                         featured
@@ -84,7 +86,7 @@ export function Services() {
                         sizes={
                           featured
                             ? "(min-width: 1024px) 760px, 100vw"
-                            : "(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw"
+                            : `(min-width: 1024px) ${wide ? 760 : 380}px, (min-width: 768px) 50vw, 100vw`
                         }
                         className={cn("object-cover", !featured && "object-[50%_25%]")}
                       />
@@ -158,13 +160,13 @@ export function Services() {
                     </div>
 
                     <BookingCtaBorder tone={featured ? "dark" : "light"} emphasis="secondary" className={cn("self-start", !featured && "-ml-3")}>
-                      <Button
+                      <BookServiceButton
+                        serviceId={service.id}
                         variant={featured ? "inverse" : "ghost"}
-                        href={whatsappUrl(service.whatsappMessage)}
                       >
                         {servicesSection.ctaLabel}
                         <Icon name="arrow-right" size={18} />
-                      </Button>
+                      </BookServiceButton>
                     </BookingCtaBorder>
                   </div>
                 </article>

@@ -2,7 +2,9 @@
 
 import { ChevronDown } from "lucide-react";
 import { useRef, useState, type KeyboardEvent } from "react";
+import { BorderGlow } from "@/components/ui/BorderGlow";
 import { cn } from "@/lib/cn";
+import { brandColors } from "@/tokens/brand-colors";
 
 interface FaqAccordionProps {
   items: Array<{ id: string; question: string; answer: string }>;
@@ -47,55 +49,65 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
   }
 
   return (
-    <div className="bento divide-y divide-line overflow-hidden">
-      {items.map((item, index) => {
-        const open = openId === item.id;
-        const buttonId = `faq-button-${item.id}`;
-        const panelId = `faq-panel-${item.id}`;
+    <BorderGlow
+      colors={[brandColors.violet600, brandColors.violet400, brandColors.navy500]}
+      glowColor={brandColors.violet400}
+      backgroundColor="var(--color-canvas)"
+      borderRadius="var(--radius-bento)"
+      glowRadius={24}
+      glowIntensity={0.55}
+      fillOpacity={0.1}
+    >
+      <div className="divide-y divide-line">
+        {items.map((item, index) => {
+          const open = openId === item.id;
+          const buttonId = `faq-button-${item.id}`;
+          const panelId = `faq-panel-${item.id}`;
 
-        return (
-          <div key={item.id}>
-            <h3>
-              <button
-                ref={(el) => {
-                  buttons.current[index] = el;
-                }}
-                id={buttonId}
-                type="button"
-                aria-expanded={open}
-                aria-controls={panelId}
-                onClick={() => setOpenId(open ? null : item.id)}
-                onKeyDown={(event) => onKeyDown(event, index)}
-                className="press flex min-h-14 w-full items-center justify-between gap-4 px-5 py-4 text-left font-display text-lead font-bold hover:bg-pearl sm:px-6"
+          return (
+            <div key={item.id}>
+              <h3>
+                <button
+                  ref={(el) => {
+                    buttons.current[index] = el;
+                  }}
+                  id={buttonId}
+                  type="button"
+                  aria-expanded={open}
+                  aria-controls={panelId}
+                  onClick={() => setOpenId(open ? null : item.id)}
+                  onKeyDown={(event) => onKeyDown(event, index)}
+                  className="press flex min-h-14 w-full items-center justify-between gap-4 px-5 py-4 text-left font-display text-lead font-bold hover:bg-pearl sm:px-6"
+                >
+                  <span className="min-w-0">{item.question}</span>
+                  <ChevronDown
+                    aria-hidden="true"
+                    size={22}
+                    className={cn(
+                      "shrink-0 text-action transition-transform duration-(--duration-base) ease-vet",
+                      open && "rotate-180",
+                    )}
+                  />
+                </button>
+              </h3>
+              <div
+                id={panelId}
+                role="region"
+                aria-labelledby={buttonId}
+                inert={!open}
+                className={cn(
+                  "grid transition-[grid-template-rows] duration-(--duration-slow) ease-vet",
+                  open ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
+                )}
               >
-                <span className="min-w-0">{item.question}</span>
-                <ChevronDown
-                  aria-hidden="true"
-                  size={22}
-                  className={cn(
-                    "shrink-0 text-action transition-transform duration-(--duration-base) ease-vet",
-                    open && "rotate-180",
-                  )}
-                />
-              </button>
-            </h3>
-            <div
-              id={panelId}
-              role="region"
-              aria-labelledby={buttonId}
-              inert={!open}
-              className={cn(
-                "grid transition-[grid-template-rows] duration-(--duration-slow) ease-vet",
-                open ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
-              )}
-            >
-              <div className="overflow-hidden">
-                <p className="px-5 pb-5 text-ink-muted sm:px-6">{item.answer}</p>
+                <div className="overflow-hidden">
+                  <p className="px-5 pb-5 text-ink-muted sm:px-6">{item.answer}</p>
+                </div>
               </div>
             </div>
-          </div>
-        );
-      })}
-    </div>
+          );
+        })}
+      </div>
+    </BorderGlow>
   );
 }

@@ -1,9 +1,22 @@
+import { BookingCtaBorder } from "@/components/booking-cta-border";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Icon, WhatsAppIcon } from "@/components/ui/icon";
+import { PixelCard } from "@/components/ui/PixelCard";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { coverage, coverageSection } from "@/data/vetscan-data";
 import { whatsappUrl } from "@/lib/contact";
+import { brandColors } from "@/tokens/brand-colors";
+
+const pixelProps = {
+  colors: [brandColors.violet300, brandColors.violet400, brandColors.navy200],
+  glowColor: brandColors.violet300,
+  theme: "light",
+  trigger: "hover",
+  origin: "pointer",
+  opacity: 0.3,
+  fade: 0.6,
+} as const;
 
 /** Interés: cobertura por zonas (Bogotá y Sabana) + CTA para confirmar la zona. */
 export function Coverage() {
@@ -27,11 +40,13 @@ export function Coverage() {
           {coverage.groups.map((group) => {
             const zones = coverage.zones.filter((z) => z.area === group.area);
             return (
-              <article
+              <PixelCard
+                {...pixelProps}
+                as="article"
                 key={group.area}
                 className="flex min-w-0 flex-col gap-5 rounded-bento border border-line bg-pearl p-6 md:p-7"
               >
-                <div className="flex items-start gap-4">
+                <div key="titulo" className="flex items-start gap-4">
                   <span className="flex size-12 shrink-0 items-center justify-center rounded-card bg-action-soft text-action">
                     <Icon name="map-pin" size={24} />
                   </span>
@@ -40,7 +55,7 @@ export function Coverage() {
                     <p className="text-small text-ink-muted">{group.description}</p>
                   </div>
                 </div>
-                <ul className="flex flex-wrap gap-2">
+                <ul key="zonas" className="flex flex-wrap gap-2">
                   {zones.map((zone) => (
                     <li
                       key={zone.id}
@@ -50,22 +65,27 @@ export function Coverage() {
                     </li>
                   ))}
                 </ul>
-              </article>
+              </PixelCard>
             );
           })}
 
-          <div className="flex flex-col items-start gap-4 rounded-bento-lg border border-action-line bg-action-soft p-6 sm:flex-row sm:items-center sm:justify-between md:col-span-2 md:p-8">
-            <p className="font-display text-h3 font-bold">{coverageSection.ctaPrompt}</p>
-            <Button
-              variant="secondary"
-              size="lg"
-              href={whatsappUrl(coverageSection.ctaWhatsappMessage)}
-              className="w-full sm:w-auto"
-            >
-              <WhatsAppIcon size={20} className="text-whatsapp" />
-              {coverageSection.ctaLabel}
-            </Button>
-          </div>
+          <PixelCard
+            {...pixelProps}
+            className="flex flex-col items-start gap-4 rounded-bento-lg border border-action-line bg-action-soft p-6 sm:flex-row sm:items-center sm:justify-between md:col-span-2 md:p-8"
+          >
+            <p key="pregunta" className="font-display text-h3 font-bold">{coverageSection.ctaPrompt}</p>
+            <BookingCtaBorder key="consulta" emphasis="secondary" className="w-full sm:w-auto">
+              <Button
+                variant="secondary"
+                size="lg"
+                href={whatsappUrl(coverageSection.ctaWhatsappMessage)}
+                className="w-full sm:w-auto"
+              >
+                <WhatsAppIcon size={20} className="text-whatsapp" />
+                {coverageSection.ctaLabel}
+              </Button>
+            </BookingCtaBorder>
+          </PixelCard>
         </div>
 
         {hasPlaceholders && (

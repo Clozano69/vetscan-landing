@@ -83,8 +83,7 @@ export const valueProposition: ValueProposition = {
     "Llevamos el consultorio y el ecógrafo portátil hasta tu hogar para que tu perro o gato reciba atención profesional sin el estrés del traslado.",
   primaryCta: {
     label: "Agendar visita",
-    whatsappMessage:
-      "Hola Vetscan, quiero agendar una visita veterinaria a domicilio.",
+    href: "/#agendar",
   },
   secondaryCta: { label: "Ver servicios", href: "#servicios" },
   pillars: [
@@ -138,8 +137,8 @@ export const trustItems: TrustItem[] = [
   },
   {
     id: "agenda-whatsapp",
-    title: "Agenda por WhatsApp",
-    description: "Reserva tu visita en minutos.",
+    title: "Dudas por WhatsApp",
+    description: "Te ayudamos antes de agendar.",
     icon: "message-circle",
   },
 ];
@@ -164,8 +163,6 @@ export const services: Service[] = [
     ],
     duration: TODO_CLIENTE,
     price: { amount: 90_000, status: "example", kind: "fixed", unit: "por visita" },
-    whatsappMessage:
-      "Hola Vetscan, quiero agendar una consulta veterinaria a domicilio.",
   },
   {
     id: "ecografia-abdominal",
@@ -183,8 +180,6 @@ export const services: Service[] = [
     duration: TODO_CLIENTE,
     price: { amount: 180_000, status: "example", kind: "fixed", unit: "por estudio" },
     featured: true,
-    whatsappMessage:
-      "Hola Vetscan, quiero agendar una ecografía abdominal a domicilio.",
   },
   {
     id: "vacunacion",
@@ -201,10 +196,10 @@ export const services: Service[] = [
     ],
     duration: TODO_CLIENTE,
     price: { amount: 70_000, status: "example", kind: "from", unit: "por dosis" },
-    whatsappMessage: "Hola Vetscan, quiero agendar la vacunación de mi mascota.",
   },
   {
     id: "laboratorio",
+    image: { src: "/services/pruebas-laboratorio.jpg", alt: "Mano con guante colocando un tubo de muestra de sangre en una centrífuga" },
     name: "Laboratorio",
     summary: "Toma de muestras en casa para exámenes de laboratorio.",
     description:
@@ -217,11 +212,10 @@ export const services: Service[] = [
     ],
     duration: TODO_CLIENTE,
     price: { amount: null, status: "todo", kind: "variable", unit: "según el examen" },
-    whatsappMessage:
-      "Hola Vetscan, quiero información sobre exámenes de laboratorio a domicilio.",
   },
   {
     id: "procedimientos-basicos",
+    image: { src: "/services/procedimientos-basicos.jpg", alt: "Veterinaria revisando el oído de un golden retriever en la sala de una casa" },
     name: "Procedimientos básicos",
     summary: "Curaciones y procedimientos sencillos sin salir de casa.",
     description:
@@ -234,8 +228,6 @@ export const services: Service[] = [
     ],
     duration: TODO_CLIENTE,
     price: { amount: 60_000, status: "example", kind: "from", unit: "según el procedimiento" },
-    whatsappMessage:
-      "Hola Vetscan, quiero consultar por un procedimiento básico a domicilio.",
   },
 ];
 
@@ -455,10 +447,10 @@ export const bookingSection: BookingSection = {
   title: "Reserva la visita para tu mascota",
   description:
     "Elige el servicio, el día y la hora que mejor te queden. En cuatro pasos dejas tu visita lista.",
-  fallbackPrompt: "¿Prefieres escribirnos?",
-  fallbackCtaLabel: "Agendar por WhatsApp",
+  fallbackPrompt: "¿Tienes dudas?",
+  fallbackCtaLabel: "Resolver dudas por WhatsApp",
   fallbackWhatsappMessage:
-    "Hola Vetscan, quiero agendar una visita veterinaria a domicilio.",
+    "Hola Vetscan, tengo una duda y me gustaría recibir ayuda.",
 };
 
 /* ───────────────────────── Preguntas frecuentes ───────────────────────── */
@@ -473,7 +465,7 @@ export const faqSection: SectionIntro & { footerPrompt: string; footerCtaLabel: 
     "Lo que más nos preguntan los tutores antes de agendar. Si tu duda no está aquí, escríbenos.",
   footerPrompt: "¿Tienes otra pregunta?",
   footerCtaLabel: "Escríbenos por WhatsApp",
-  footerWhatsappMessage: "Hola Vetscan, tengo una duda antes de agendar.",
+  footerWhatsappMessage: "Hola Vetscan, tengo una duda antes de agendar mi cita.",
 };
 
 export const faqs: FaqItem[] = [
@@ -537,9 +529,9 @@ export const footerContent: FooterContent = {
 
 export const whatsappMessages = {
   /** Contacto general (footer). */
-  general: "Hola Vetscan, quiero más información.",
+  general: "Hola Vetscan, quisiera más información sobre sus servicios.",
   /** Botón flotante: dudas rápidas. */
-  quickQuestion: "Hola Vetscan, tengo una duda.",
+  quickQuestion: "Hola Vetscan, tengo una duda y me gustaría recibir ayuda.",
 };
 
 /** Páginas legales (contenido pendiente de redacción/revisión legal por el cliente). */
@@ -629,7 +621,7 @@ export const coverageSection: CoverageSection = {
   ctaPrompt: "¿No ves tu barrio o municipio?",
   ctaLabel: "Consultar mi zona",
   ctaWhatsappMessage:
-    "Hola Vetscan, quiero confirmar si atienden en mi zona. Mi barrio/municipio es: ",
+    "Hola Vetscan, quiero consultar si atienden en mi zona. Mi barrio/municipio es: ",
   exampleNotice:
     "Zonas de ejemplo para maquetar. Se reemplazan por la cobertura real antes de publicar.",
 };
