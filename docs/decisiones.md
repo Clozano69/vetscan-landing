@@ -272,3 +272,10 @@ CLS = 0 en todas. LCP **observado** 353 ms (sin throttling); el LCP de 2.8–3.1
 
 ## D36 · Mensajes de WhatsApp orientados a agendar
 - **Fecha:** 2026-11-30. Solo textos en `data/vetscan-data.ts` y `data/booking-config.ts`; lógica de agendamiento sin cambios.
+
+## D37 · La conversión principal es el asistente (#agendar)
+- **Fecha:** 2026-11-30. Reemplaza D36 y el uso de WhatsApp como CTA de agenda.
+- Hero y «Agendar este servicio» van a `/#agendar`; las tarjetas preseleccionan el servicio (`lib/booking-events.ts`, `components/book-service-button.tsx`).
+- WhatsApp queda para dudas y ayuda. La pantalla de confirmación no cambia.
+- Se retiró `services[].whatsappMessage`. Pasos, validaciones, API y Google Calendar sin cambios.
+- `components/booking-anchor-scroll.tsx`: los enlaces a `#agendar` desplazan aunque la dirección ya tenga ese ancla.

@@ -7,7 +7,6 @@ import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/ui/icon";
 import { PulseLine } from "@/components/ui/pulse-line";
 import { brand, trustItems, valueProposition } from "@/data/vetscan-data";
-import { whatsappUrl } from "@/lib/contact";
 
 /**
  * Hero (Atención).
@@ -32,7 +31,7 @@ export function Hero() {
 
           <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
             <BookingCtaBorder>
-              <Button size="lg" href={whatsappUrl(valueProposition.primaryCta.whatsappMessage)}>
+              <Button size="lg" href={valueProposition.primaryCta.href}>
                 {valueProposition.primaryCta.label}
               </Button>
             </BookingCtaBorder>

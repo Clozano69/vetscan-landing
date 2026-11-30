@@ -2,7 +2,7 @@
 
 import { BookingCtaBorder } from "@/components/booking-cta-border";
 import { ArrowLeft, Loader2 } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { BookingSummary, type SummaryRow } from "@/components/booking/booking-summary";
 import { StepConfirmation } from "@/components/booking/step-confirmation";
 import { DETAILS_FORM_ID, StepDetails } from "@/components/booking/step-details";
@@ -19,6 +19,7 @@ import {
 import { services } from "@/data/vetscan-data";
 import { track } from "@/lib/analytics";
 import { emptyDetails, normalizeColombianPhone, type BookingDetails } from "@/lib/booking-validation";
+import { SELECT_SERVICE_EVENT } from "@/lib/booking-events";
 import { whatsappUrl } from "@/lib/contact";
 import { checkCoverage } from "@/lib/coverage";
 import { formatLongDate, formatTime } from "@/lib/dates";
@@ -77,6 +78,23 @@ export function BookingWidget() {
     setServiceId(id);
     track("booking_service_selected", { serviceId: id });
   }
+
+  // «Agendar este servicio» (tarjetas) deja el servicio marcado y muestra el paso 1.
+  // Con la cita ya registrada, enviándose o reprogramándose, no se toca nada.
+  const preselect = useEffectEvent((event: Event) => {
+    const id = (event as CustomEvent<string>).detail;
+    if (step === 4 || submitting || rescheduling || !services.some((s) => s.id === id)) return;
+    if (id === serviceId) return;
+    chooseService(id);
+    setSubmitError(null);
+    setStep(1);
+  });
+
+  useEffect(() => {
+    const listener = (event: Event) => preselect(event);
+    window.addEventListener(SELECT_SERVICE_EVENT, listener);
+    return () => window.removeEventListener(SELECT_SERVICE_EVENT, listener);
+  }, []);
 
   function goNextFromService() {
     track("booking_zone_checked", { status: coverageCheck.status });
